@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>SME Workplan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* =========================================================
+   SME WORKPLAN — single-page app
+   Layout: top nav + tab content area
+   ========================================================= */
+:root {
+  --bg:         #F4F6FA;
+  --surface:    #FFFFFF;
+  --surface-2:  #EEF1F7;
+  --border:     #DDE1EC;
+  --fg:         #0F172A;
+  --fg-2:       #475569;
+  --fg-3:       #94A3B8;
+  --accent:     #1D4ED8;
+  --accent-bg:  #EFF4FF;
+  --accent-h:   #1E40AF;
+  --purple:     #7C3AED;
+  --purple-bg:  #F5F3FF;
+  --teal:       #0F766E;
+  --teal-bg:    #F0FDFA;
+  --green:      #15803D;
+  --green-bg:   #F0FDF4;
+  --amber:      #B45309;
+  --amber-bg:   #FFFBEB;
+  --red:        #B91C1C;
+  --red-bg:     #FEF2F2;
+  --gray-bg:    #F1F5F9;
+  --radius:     8px;
+  --radius-sm:  5px;
+  --radius-lg:  12px;
+  --shadow:     0 1px 3px rgba(0,0,0,.08), 0 4px 12px rgba(0,0,0,.04);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,.12);
+  --font-h:     'Space Grotesk', system-ui, sans-serif;
+  --font-b:     'Inter', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #0C1220;
+    --surface:   #131A2B;
+    --surface-2: #1A2338;
+    --border:    #263047;
+    --fg:        #E2E8F0;
+    --fg-2:      #94A3B8;
+    --fg-3:      #475569;
+    --accent:    #3B82F6;
+    --accent-bg: #0D1B35;
+    --accent-h:  #60A5FA;
+    --purple:    #A78BFA;
+    --purple-bg: #180F35;
+    --teal:      #2DD4BF;
+    --teal-bg:   #031916;
+    --green:     #4ADE80;
+    --green-bg:  #052010;
+    --amber:     #FCD34D;
+    --amber-bg:  #1C1200;
+    --red:       #FCA5A5;
+    --red-bg:    #1F0808;
+    --gray-bg:   #1A2338;
+    --shadow:    0 1px 3px rgba(0,0,0,.3), 0 4px 12px rgba(0,0,0,.2);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #0C1220;
+  --surface:   #131A2B;
+  --surface-2: #1A2338;
+  --border:    #263047;
+  --fg:        #E2E8F0;
+  --fg-2:      #94A3B8;
+  --fg-3:      #475569;
+  --accent:    #3B82F6;
+  --accent-bg: #0D1B35;
+  --accent-h:  #60A5FA;
+  --purple:    #A78BFA;
+  --purple-bg: #180F35;
+  --teal:      #2DD4BF;
+  --teal-bg:   #031916;
+  --green:     #4ADE80;
+  --green-bg:  #052010;
+  --amber:     #FCD34D;
+  --amber-bg:  #1C1200;
+  --red:       #FCA5A5;
+  --red-bg:    #1F0808;
+  --gray-bg:   #1A2338;
+  --shadow:    0 1px 3px rgba(0,0,0,.3), 0 4px 12px rgba(0,0,0,.2);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font-b);
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---- TOP NAV ---- */
+.topnav {
+  flex-shrink: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 20px;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand {
+  font-family: var(--font-h);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 24px;
+  white-space: nowrap;
+}
+.nav-tabs { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 6px 14px;
+  border: none;
+  background: none;
+  font-family: var(--font-b);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-2);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: color .15s, background .15s;
+}
+.nav-tab:hover { color: var(--fg); background: var(--surface-2); }
+.nav-tab.active { color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+.nav-actions { display: flex; gap: 8px; align-items: center; margin-left: auto; padding-left: 16px; }
+
+/* ---- BTN ---- */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  border: none; border-radius: var(--radius-sm);
+  font-family: var(--font-b); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: opacity .15s, background .15s;
+  white-space: nowrap;
+}
+.btn:hover { opacity: .88; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-ghost { background: var(--surface-2); color: var(--fg-2); border: 1px solid var(--border); }
+.btn-ghost:hover { color: var(--fg); }
+.btn-danger { background: var(--red-bg); color: var(--red); }
+.btn-sm { padding: 4px 10px; font-size: 11px; }
+.btn-icon { padding: 6px 8px; }
+
+/* ---- CONTENT AREA ---- */
+.content-area { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+.tab-panel { display: none; flex: 1; overflow: hidden; flex-direction: column; }
+.tab-panel.active { display: flex; }
+
+/* ========================================================
+   GANTT TAB
+   ======================================================== */
+.gantt-toolbar {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.filter-select {
+  padding: 5px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--bg);
+  color: var(--fg); font-size: 12px; font-family: var(--font-b);
+}
+.search-input {
+  padding: 5px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--bg);
+  color: var(--fg); font-size: 12px; font-family: var(--font-b);
+  width: 180px;
+}
+.gantt-wrap { flex: 1; overflow: auto; position: relative; }
+
+/* Gantt table */
+.gantt-table { border-collapse: collapse; min-width: 100%; font-size: 12px; }
+.gantt-table th {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--fg-3); white-space: nowrap; text-align: left;
+}
+.gantt-table th.week-h { text-align: center; min-width: 72px; cursor: pointer; }
+.gantt-table th.week-h:hover { background: var(--border); color: var(--fg-2); }
+.gantt-table th.month-h {
+  text-align: center; background: var(--surface); font-size: 11px;
+  color: var(--fg-2); letter-spacing: .02em; border-bottom: 2px solid var(--border);
+}
+.gantt-table td {
+  border: 1px solid var(--border); padding: 0; vertical-align: top;
+}
+/* Frozen cols */
+.col-source { min-width: 110px; max-width: 140px; position: sticky; left: 0; z-index: 5; background: inherit; }
+.col-code { min-width: 50px; position: sticky; left: 110px; z-index: 5; background: inherit; }
+.col-action { min-width: 220px; max-width: 300px; position: sticky; left: 160px; z-index: 5; background: inherit; }
+.col-pic { min-width: 100px; }
+.col-start { min-width: 65px; white-space: nowrap; }
+.col-end { min-width: 65px; white-space: nowrap; }
+.col-status { min-width: 90px; }
+.col-week { min-width: 72px; max-width: 120px; }
+
+.gantt-table th.col-source, .gantt-table th.col-code, .gantt-table th.col-action {
+  position: sticky; z-index: 15;
+}
+.gantt-table th.col-source { left: 0; }
+.gantt-table th.col-code { left: 110px; }
+.gantt-table th.col-action { left: 160px; }
+
+/* Section header row */
+.section-row td {
+  background: var(--surface-2);
+  border-top: 2px solid var(--accent);
+  padding: 8px 12px;
+}
+.section-row .section-label {
+  font-family: var(--font-h); font-size: 13px; font-weight: 700;
+  color: var(--accent); display: flex; align-items: center; gap: 8px;
+}
+
+/* Data row */
+.data-row td { background: var(--surface); }
+.data-row:hover td { background: var(--accent-bg); }
+.data-row.hidden-row { display: none; }
+
+.cell-pad { padding: 8px 10px; }
+
+/* Action cell */
+.action-title { font-weight: 600; color: var(--fg); line-height: 1.4; }
+.action-detail { font-size: 11px; color: var(--fg-3); margin-top: 2px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Status pill */
+.pill {
+  display: inline-block; padding: 2px 8px; border-radius: 100px;
+  font-size: 10px; font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+}
+.pill-done     { background: var(--green-bg);  color: var(--green); }
+.pill-inprog   { background: var(--purple-bg); color: var(--purple); }
+.pill-pending  { background: var(--amber-bg);  color: var(--amber); }
+.pill-closed   { background: var(--gray-bg);   color: var(--fg-3); }
+.pill-notstart { background: var(--surface-2); color: var(--fg-3); }
+.pill-delayed  { background: var(--red-bg);    color: var(--red); }
+
+/* Week cell */
+.week-cell {
+  position: relative; height: 100%; min-height: 36px;
+  cursor: pointer; transition: background .12s;
+  padding: 4px 6px; font-size: 11px; color: var(--fg-2); vertical-align: top;
+}
+.week-cell:hover { background: var(--surface-2) !important; }
+.week-cell.in-range { background: rgba(29,78,216,.08) !important; }
+.week-cell.bar-done   { background: rgba(21,128,61,.12) !important; }
+.week-cell.bar-prog   { background: rgba(124,58,237,.12) !important; }
+.week-cell.bar-plan   { background: rgba(29,78,216,.08) !important; }
+.week-cell .update-txt { font-size: 11px; line-height: 1.4; }
+.week-cell .update-txt.red { color: var(--red); }
+.week-cell .update-txt.bold { font-weight: 700; }
+
+/* Week edit inline */
+.week-editor {
+  width: 100%; min-height: 50px; border: none; outline: 2px solid var(--accent);
+  outline-offset: -2px; border-radius: 2px; padding: 4px 6px;
+  font-size: 11px; font-family: var(--font-b); background: var(--surface);
+  color: var(--fg); resize: vertical;
+}
+.week-toolbar {
+  display: flex; gap: 4px; padding: 3px 4px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 4px; margin-bottom: 2px;
+}
+.fmt-btn {
+  border: none; background: none; cursor: pointer; color: var(--fg-2);
+  font-size: 12px; padding: 2px 5px; border-radius: 3px; font-weight: 700;
+}
+.fmt-btn:hover { background: var(--border); color: var(--fg); }
+
+/* Progress bar */
+.progress-track {
+  height: 4px; background: var(--border); border-radius: 2px; margin: 6px 10px 2px;
+}
+.progress-fill { height: 100%; border-radius: 2px; transition: width .3s; }
+
+/* ========================================================
+   MEETING TAB
+   ======================================================== */
+.meeting-layout {
+  flex: 1; display: grid; grid-template-columns: 320px 1fr;
+  overflow: hidden; gap: 0;
+}
+.meeting-list-pane {
+  border-right: 1px solid var(--border); overflow-y: auto;
+  background: var(--surface); display: flex; flex-direction: column;
+}
+.meeting-list-head {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+}
+.meeting-list-head h3 { font-family: var(--font-h); font-size: 14px; font-weight: 700; }
+.meeting-item {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .12s;
+}
+.meeting-item:hover { background: var(--surface-2); }
+.meeting-item.active { background: var(--accent-bg); border-left: 3px solid var(--accent); }
+.meeting-item .m-title { font-weight: 600; font-size: 13px; color: var(--fg); }
+.meeting-item .m-meta { font-size: 11px; color: var(--fg-3); margin-top: 2px; }
+.meeting-item .m-badge { font-size: 10px; }
+
+.meeting-detail-pane { overflow-y: auto; display: flex; flex-direction: column; }
+.meeting-detail-inner { padding: 24px 28px; flex: 1; }
+
+/* Recording widget */
+.record-widget {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.record-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.record-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  transition: transform .15s, box-shadow .15s;
+}
+.record-btn:hover { transform: scale(1.05); box-shadow: var(--shadow); }
+.record-btn.rec-start { background: var(--red); color: #fff; }
+.record-btn.rec-stop  { background: var(--amber); color: #fff; }
+.record-status { font-size: 12px; color: var(--fg-2); font-weight: 500; }
+.record-status.recording { color: var(--red); animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.lang-select { padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg); font-size: 12px; }
+.transcript-area {
+  width: 100%; min-height: 90px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--fg); font-size: 12px; font-family: var(--font-b);
+  resize: vertical; line-height: 1.6;
+}
+.transcript-area:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.mom-output {
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 14px; font-size: 12px; line-height: 1.8; white-space: pre-wrap; max-height: 400px; overflow-y: auto;
+}
+.action-extract-list { display: flex; flex-direction: column; gap: 8px; }
+.action-extract-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 12px;
+}
+.action-extract-item input[type=checkbox] { margin-top: 2px; accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; }
+.action-extract-body { flex: 1; min-width: 0; }
+.action-extract-body .ae-title { font-weight: 600; color: var(--fg); font-size: 12px; }
+.action-extract-body .ae-meta { font-size: 11px; color: var(--fg-3); margin-top: 2px; }
+.ae-edit { font-size: 11px; padding: 2px 6px; }
+
+/* ========================================================
+   IMPORT TAB
+   ======================================================== */
+.import-layout { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.upload-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius-lg);
+  padding: 32px; text-align: center; color: var(--fg-2); cursor: pointer;
+  transition: border-color .2s, background .2s; margin-bottom: 16px;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--accent); background: var(--accent-bg); color: var(--accent);
+}
+.upload-zone input[type=file] { display: none; }
+
+/* ========================================================
+   MODALS
+   ======================================================== */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  z-index: 200; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--surface); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg); width: 100%; max-width: 540px;
+  max-height: 90vh; overflow-y: auto; padding: 24px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; }
+.modal-head h3 { font-family: var(--font-h); font-size: 16px; font-weight: 700; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--fg-3); font-size: 18px; padding: 2px 6px; border-radius: 4px; }
+.modal-close:hover { background: var(--surface-2); color: var(--fg); }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--fg-2); }
+.form-input {
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--fg); font-size: 13px; font-family: var(--font-b);
+}
+.form-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 4px; }
+
+/* Share modal */
+.share-link-box {
+  display: flex; gap: 8px; align-items: center;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.share-link-url { flex: 1; font-size: 12px; color: var(--accent); font-family: monospace; word-break: break-all; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 999;
+  background: var(--fg); color: var(--bg); padding: 10px 18px;
+  border-radius: var(--radius); font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px);
+  transition: opacity .25s, transform .25s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Misc utils */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.flex-1 { flex: 1; }
+.text-sm { font-size: 12px; }
+.text-xs { font-size: 11px; }
+.text-muted { color: var(--fg-3); }
+.text-accent { color: var(--accent); }
+.font-bold { font-weight: 700; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.divider { height: 1px; background: var(--border); margin: 12px 0; }
+h4.section-h { font-family: var(--font-h); font-size: 14px; font-weight: 700; color: var(--fg); margin-bottom: 10px; }
+
+@media (max-width: 768px) {
+  .meeting-layout { grid-template-columns: 1fr; }
+  .meeting-list-pane { max-height: 200px; }
+  .topnav { padding: 0 12px; }
+  .brand { font-size: 13px; margin-right: 12px; }
+  .nav-tab { padding: 5px 10px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="brand">📊 SME Workplan</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('workplan')">🗂 Workplan</button>
+    <button class="nav-tab" onclick="switchTab('meeting')">🎙 Meetings</button>
+    <button class="nav-tab" onclick="switchTab('import')">📥 Import MoM</button>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-ghost btn-sm" onclick="openShare()">🔗 Share</button>
+    <button class="btn btn-primary btn-sm" onclick="openAddTask()">+ Task</button>
+  </div>
+</nav>
+
+<!-- CONTENT AREA -->
+<div class="content-area">
+
+  <!-- ===== WORKPLAN TAB ===== -->
+  <div class="tab-panel active" id="tab-workplan">
+    <div class="gantt-toolbar">
+      <input class="search-input" type="text" placeholder="🔍 Search actions..." oninput="filterGantt()">
+      <select class="filter-select" id="filter-status" onchange="filterGantt()">
+        <option value="">All Status</option>
+        <option value="Done">Done</option>
+        <option value="In progress">In Progress</option>
+        <option value="Pending">Pending</option>
+        <option value="Not started">Not Started</option>
+        <option value="Closed">Closed</option>
+        <option value="Delayed">Delayed</option>
+      </select>
+      <select class="filter-select" id="filter-pic" onchange="filterGantt()">
+        <option value="">All PIC</option>
+      </select>
+      <select class="filter-select" id="filter-section" onchange="filterGantt()">
+        <option value="">All Sections</option>
+      </select>
+      <span style="margin-left:auto;font-size:11px;color:var(--fg-3)" id="row-count"></span>
+    </div>
+    <div class="gantt-wrap" id="gantt-wrap">
+      <table class="gantt-table" id="gantt-table"></table>
+    </div>
+  </div>
+
+  <!-- ===== MEETING TAB ===== -->
+  <div class="tab-panel" id="tab-meeting">
+    <div class="meeting-layout">
+      <!-- Left pane: meeting list -->
+      <div class="meeting-list-pane">
+        <div class="meeting-list-head">
+          <h3>Meetings</h3>
+          <button class="btn btn-primary btn-sm" onclick="newMeeting()">+ New</button>
+        </div>
+        <div id="meeting-list"></div>
+      </div>
+      <!-- Right pane: detail -->
+      <div class="meeting-detail-pane" id="meeting-detail-pane">
+        <div class="meeting-detail-inner" id="meeting-detail-inner">
+          <div style="text-align:center;padding:60px 20px;color:var(--fg-3)">
+            <div style="font-size:40px;margin-bottom:12px">🎙</div>
+            <div style="font-size:14px;font-weight:600">Select or create a meeting</div>
+            <div style="font-size:12px;margin-top:4px">Record, generate MoM, extract actions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== IMPORT TAB ===== -->
+  <div class="tab-panel" id="tab-import">
+    <div class="import-layout">
+      <h4 class="section-h">📥 Import MoM — Extract Actions</h4>
+      <p class="text-sm text-muted" style="margin-bottom:16px">Paste a MoM or upload a .txt / .md file. AI will extract action items for you to review and confirm before adding to the workplan.</p>
+
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-upload').click()" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+        <input type="file" id="file-upload" accept=".txt,.md" onchange="handleFileUpload(event)">
+        <div style="font-size:28px;margin-bottom:8px">📄</div>
+        <div style="font-weight:600;font-size:13px">Drop file here or click to upload</div>
+        <div style="font-size:11px;color:var(--fg-3);margin-top:4px">.txt or .md files supported</div>
+      </div>
+
+      <div style="text-align:center;margin:12px 0;font-size:12px;color:var(--fg-3)">— or paste text below —</div>
+
+      <textarea id="import-text" class="transcript-area" style="min-height:160px;width:100%" placeholder="Paste MoM content here..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-primary" onclick="extractFromImport()">🤖 Extract Actions</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('import-text').value=''">Clear</button>
+      </div>
+
+      <div id="import-results" style="margin-top:20px;display:none">
+        <div class="divider"></div>
+        <h4 class="section-h">Extracted Actions — Confirm to Add</h4>
+        <div id="import-action-list" class="action-extract-list"></div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="btn btn-primary" onclick="confirmImportActions()">✅ Add Selected to Workplan</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('import-results').style.display='none'">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Add/Edit Task Modal -->
+<div class="modal-backdrop" id="modal-task">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-task-title">Add Task</h3>
+      <button class="modal-close" onclick="closeModal('modal-task')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Section</label>
+      <select class="form-input" id="task-section"></select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Code</label>
+        <input class="form-input" id="task-code" placeholder="e.g. A1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">PIC</label>
+        <input class="form-input" id="task-pic" placeholder="Name">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Action</label>
+      <input class="form-input" id="task-action" placeholder="Action title">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Detail</label>
+      <textarea class="form-input" id="task-detail" rows="2" placeholder="Details..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Start Date</label>
+        <input class="form-input" type="date" id="task-start">
+      </div>
+      <div class="form-group">
+        <label class="form-label">End Date</label>
+        <input class="form-input" type="date" id="task-end">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-input" id="task-status">
+        <option>Not started</option>
+        <option>In progress</option>
+        <option>Pending</option>
+        <option>Done</option>
+        <option>Closed</option>
+        <option>Delayed</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-task')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTask()">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-backdrop" id="modal-share">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🔗 Share Workplan</h3>
+      <button class="modal-close" onclick="closeModal('modal-share')">✕</button>
+    </div>
+    <p class="text-sm text-muted">Share a read-only snapshot of the workplan. Recipients can view but not edit.</p>
+    <div class="share-link-box">
+      <div class="share-link-url" id="share-url-display">Generating link...</div>
+      <button class="btn btn-ghost btn-sm" onclick="copyShareLink()">Copy</button>
+    </div>
+    <p class="text-xs text-muted">💡 This link contains a snapshot of the current workplan data. Share it freely — no login required to view.</p>
+  </div>
+</div>
+
+<!-- Week Cell Edit Modal -->
+<div class="modal-backdrop" id="modal-week">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head">
+      <h3 id="modal-week-title">Week Update</h3>
+      <button class="modal-close" onclick="closeModal('modal-week')">✕</button>
+    </div>
+    <div class="week-toolbar">
+      <button class="fmt-btn" onclick="fmtBold()" title="Bold">B</button>
+      <button class="fmt-btn" onclick="fmtRed()" title="Red" style="color:var(--red)">A</button>
+      <button class="fmt-btn" onclick="fmtBlack()" title="Black">A</button>
+    </div>
+    <textarea class="week-editor" id="week-edit-area" rows="4" placeholder="Enter update..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-week')">Cancel</button>
+      <button class="btn btn-danger btn-sm" onclick="clearWeekNote()">Clear</button>
+      <button class="btn btn-primary" onclick="saveWeekNote()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Meeting Modal -->
+<div class="modal-backdrop" id="modal-meeting">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>New Meeting</h3>
+      <button class="modal-close" onclick="closeModal('modal-meeting')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Meeting Title</label>
+      <input class="form-input" id="new-meeting-title" placeholder="e.g. PS SME 28 Nov">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" type="date" id="new-meeting-date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-input" id="new-meeting-type">
+          <option>PS SME</option>
+          <option>PS CEO</option>
+          <option>Ad-hoc</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-meeting')">Cancel</button>
+      <button class="btn btn-primary" onclick="createMeeting()">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================
+// DATA STORE
+// =========================================================
+const WEEKS = [
+  {label:'W3-9',  month:'Aug', start:'2024-08-03', end:'2024-08-09'},
+  {label:'W10-16',month:'Aug', start:'2024-08-10', end:'2024-08-16'},
+  {label:'W17-23',month:'Aug', start:'2024-08-17', end:'2024-08-23'},
+  {label:'W24-30',month:'Aug', start:'2024-08-24', end:'2024-08-30'},
+  {label:'W31-6', month:'Sep', start:'2024-08-31', end:'2024-09-06'},
+  {label:'W7-13', month:'Sep', start:'2024-09-07', end:'2024-09-13'},
+  {label:'W14-20',month:'Sep', start:'2024-09-14', end:'2024-09-20'},
+  {label:'W21-27',month:'Sep', start:'2024-09-21', end:'2024-09-27'},
+  {label:'W28-4', month:'Oct', start:'2024-09-28', end:'2024-10-04'},
+  {label:'W5-11', month:'Oct', start:'2024-10-05', end:'2024-10-11'},
+  {label:'W12-18',month:'Oct', start:'2024-10-12', end:'2024-10-18'},
+  {label:'W19-25',month:'Oct', start:'2024-10-19', end:'2024-10-25'},
+  {label:'W26-1', month:'Nov', start:'2024-10-26', end:'2024-11-01'},
+  {label:'W2-8',  month:'Nov', start:'2024-11-02', end:'2024-11-08'},
+  {label:'W9-15', month:'Nov', start:'2024-11-09', end:'2024-11-15'},
+  {label:'W16-22',month:'Nov', start:'2024-11-16', end:'2024-11-22'},
+  {label:'W23-29',month:'Nov', start:'2024-11-23', end:'2024-11-29'},
+  {label:'W30-5', month:'Dec', start:'2024-11-30', end:'2024-12-05'},
+  {label:'W7-12', month:'Dec', start:'2024-12-07', end:'2024-12-12'},
+  {label:'W14-20',month:'Dec', start:'2024-12-14', end:'2024-12-20'},
+];
+
+function excelDate(n) {
+  if (!n || isNaN(n)) return null;
+  const d = new Date((n - 25569) * 86400000);
+  return d.toISOString().slice(0,10);
+}
+
+let DB = {
+  sections: ['I. PS SME', 'II. PS CEO', 'III. AP 2027 / BAU'],
+  tasks: [
+    // --- PS SME ---
+    {id:'t1',  section:'I. PS SME', source:'PS SME_24 Sep', code:'A1', action:'[NTB] Deepdive BO & HH-to-SME campaign', detail:'Separate Lending/Non-lending campaigns. Identify why BOs and HH customers do not open business accounts at TCB.', pic:'MOA (C Vân Anh)', start:'2024-08-19', end:'2024-08-25', status:'Done', notes:{}},
+    {id:'t2',  section:'I. PS SME', source:'PS SME_24 Sep', code:'A2', action:'[Credit card] Pilot pre-approved credit cards for BO PnP customers', detail:'Prioritize businesses >2 years, with exception for public contractors. Define cross-default acceptance.', pic:'Lending Solution (C Hường)', start:'2024-08-19', end:'2024-08-25', status:'Done', notes:{12:'To be designed under Lending 2.0'}},
+    {id:'t3',  section:'I. PS SME', source:'PS SME_24 Sep', code:'A3', action:'[Lending] Identify gaps vs Misa journey', detail:'Review and compare current lending journey against MISA workflow.', pic:'Lending Solution (C Hường)', start:'2024-08-19', end:'2024-08-25', status:'Done', notes:{13:'Lending 2.0 will replace MISA, go live Q1 2026 => Closed'}},
+    {id:'t4',  section:'I. PS SME', source:'PS SME_24 Sep', code:'A4', action:'[Lending] Execution', detail:'Identify BBCs with inaccurate forecasts. Specify bottlenecks and resolutions. Increase customer meetings.', pic:'MOA (A Cường)', start:'2024-08-19', end:'2024-08-25', status:'Done', notes:{14:'Remind MOA to follow guidance and update in PS'}},
+    {id:'t5',  section:'I. PS SME', source:'PS SME_01 Oct', code:'A1', action:'[FX] Sharpen Q4 FX pricing strategy', detail:'Review FX portfolio for pricing opportunities. Focus on OTT and FX Spread to build NFI.', pic:'FX Solution, CVM', start:'2024-08-25', end:'2024-09-01', status:'Done', notes:{14:'LocalCEO BBC authorization & Partner value proposition agreed'}},
+    {id:'t6',  section:'I. PS SME', source:'PS SME_01 Oct', code:'A2', action:'[Lending] Oct planning', detail:'Ensure sufficient quality leads. Accelerate activation (overall UR below target 50%).', pic:'MOA', start:'2024-08-25', end:'2024-09-01', status:'Done', notes:{14:'Updated'}},
+    {id:'t7',  section:'I. PS SME', source:'PS SME_01 Oct', code:'A3', action:'[NTB] Improve BO-Biz conversion', detail:'BO-Biz lead meeting target 1000/month but CR declined. Collaborate with MOA 4 to enhance PnP BO leads.', pic:'MOA', start:'2024-08-25', end:'2024-09-01', status:'Done', notes:{14:'Updated'}},
+    {id:'t8',  section:'I. PS SME', source:'PS SME_01 Oct & 15 Oct', code:'A4', action:'[Lending] Review site-visit policy', detail:'For small tickets: office visit may be waived if residence verified. RM and managers may visit separately.', pic:'Lending Solution, MOA', start:'2024-08-25', end:'2024-09-13', status:'Pending', notes:{17:'Waiting for comments from Fraud team on T-doc'}},
+    {id:'t9',  section:'I. PS SME', source:'PS SME_08 Oct', code:'A1', action:'[POS] Define actions to enhance % active POS', detail:'Review POS activation rate and define improvement actions.', pic:'Payment & Casa (A Hiếu Đặng)', start:'2024-09-01', end:'2024-09-08', status:'Done', notes:{9:'Reviewed with B2C, will review Casa target'}},
+    {id:'t10', section:'I. PS SME', source:'PS SME_08 Oct', code:'A2', action:'[Casa] Analyze correlation between Payment/Collection and CASA growth', detail:'Analyze by customer persona.', pic:'C Ngọc Anh', start:'2024-09-01', end:'2024-09-08', status:'Done', notes:{9:'Analysis done, no clear correlation. Hien to test simple regression'}},
+    {id:'t11', section:'I. PS SME', source:'PS SME_15 Oct', code:'A2.1', action:'Accelerate relationship-building training', detail:'Discuss in 30 Oct workshop, target to start early Nov.', pic:'C Vân Anh', start:'2024-09-08', end:'2024-09-15', status:'Done', notes:{10:'Closed — guidance for AP2027 timeline'}},
+    {id:'t12', section:'I. PS SME', source:'PS SME_15 Oct', code:'A2.2', action:'Collateral & pricing — Group 1: Separate secured/unsecured propositions', detail:'Quick-win: Separate customer-facing secured/unsecured limits, conditions and pricing.', pic:'MOA, BD', start:'2024-09-08', end:'2024-09-15', status:'In progress', notes:{15:'MOA sent to frontline to collect [In progress]'}},
+    {id:'t13', section:'I. PS SME', source:'PS SME_15 Oct', code:'A2.3', action:'Group 2: Customers with uncommitted collateral — manage out strategy', detail:'Assess reassignment or BOB cross-default undertaking for affected customers.', pic:'MOA, BD', start:'2024-09-08', end:'2024-09-15', status:'Pending', notes:{15:'MOA sent to frontline to collect [In progress]'}},
+    {id:'t14', section:'I. PS SME', source:'PS SME_15 Oct', code:'A3', action:'Portfolio risk and early warning', detail:'A3.1 Identify delinquency profiles. A3.2 Review BBC capability. A3.3 Review early warning implementation.', pic:'C Trang, Mai', start:'2024-09-08', end:'2024-09-15', status:'In progress', notes:{16:'Review results of v2'}},
+    {id:'t15', section:'I. PS SME', source:'PS SME_22 Oct', code:'A1', action:'Members to work with BBC HCM', detail:'Assign members to work alongside BBC HCM for at least 3 days (lower NTC productivity).', pic:'C Vân Anh', start:'2024-09-15', end:'2024-09-20', status:'Done', notes:{12:'PIC Mr Long BD => Continue to monitor'}},
+    {id:'t16', section:'I. PS SME', source:'PS SME_22 Oct', code:'A2', action:'[From I2] Communicate with Bus to resubmit cases', detail:'For cases impacted by system issues, MOA to communicate with BUs to recreate applications.', pic:'C Vân Anh / MOA', start:'2024-09-15', end:'2024-09-20', status:'Done', notes:{12:'SLA < 24h'}},
+    {id:'t17', section:'I. PS SME', source:'PS SME_22 Oct', code:'A3', action:'[From I2] Review competitor pricing and customer attrition risk', detail:'Assess MB, BIDV, VCB rates and large-limit customer collateral structure.', pic:'A Cường / MOA', start:'2024-09-15', end:'2024-09-20', status:'Done', notes:{12:'Reviewed in PS'}},
+    {id:'t18', section:'I. PS SME', source:'PS SME_22 Oct', code:'A4', action:'[BO-SME] Finalize CCB Card Policy for PnP customers', detail:'Eligible customers: cross-default not mandatory. AUM/TRV assessed: mandatory with differentiated treatment.', pic:'C Hường', start:'2024-09-15', end:'2024-09-20', status:'Done', notes:{16:'Review CCB performance (online & offline channels)'}},
+    {id:'t19', section:'I. PS SME', source:'PS SME_22 Oct', code:'A5', action:'[BO-SME] Consolidate PnP customer list and map appropriate solutions', detail:'', pic:'C Vân Anh / MOA', start:'2024-09-15', end:'2024-09-20', status:'Done', notes:{}},
+    {id:'t20', section:'I. PS SME', source:'PS SME_22 Oct', code:'A6', action:'[AP2027] Finalize the NTB plan', detail:'Review NTB sources, set targets by channel/offering/PIC, review engagement journey.', pic:'C Ngọc / MOA', start:'2024-09-15', end:'2024-09-20', status:'Done', notes:{12:'Reviewed in PS'}},
+    // --- PS CEO ---
+    {id:'t21', section:'II. PS CEO', source:'PS CEO_01 Oct', code:'A1', action:'Customer research results', detail:'CVP and customer needs per sub-segment. Product competitiveness focusing on FX and Lending.', pic:'Segment', start:'2024-08-25', end:'2024-08-29', status:'Done', notes:{8:'Expected ready by end of Tue 6/10'}},
+    {id:'t22', section:'II. PS CEO', source:'PS CEO_01 Oct', code:'A2', action:'Financial assessment', detail:'Quantify wallet-share and acquisition improvements from IMEX Non-lending. Apply to Credit-IMEX and compare.', pic:'BF', start:'2024-08-25', end:'2024-09-01', status:'Done', notes:{8:'Henry brief to FIN, review in Tue meeting'}},
+    {id:'t23', section:'II. PS CEO', source:'PS CEO_01 Oct', code:'A3', action:'Risk-scenario clarification', detail:'Define base case and each scenario clearly. Show policy, risk, scoring and journey changes per scenario.', pic:'Risk', start:'2024-08-25', end:'2024-09-01', status:'Done', notes:{8:'Henry brief to Risk, review in Tue'}},
+    {id:'t24', section:'II. PS CEO', source:'PS CEO_24 Sep', code:'A2', action:'Cost allocation', detail:'PS with cost team in Round 2. Esp. BCDE cost for Infra.', pic:'Cost team (C Lệ)', start:'2024-08-25', end:'2024-09-13', status:'Done', notes:{9:'Done. Some cost lines need review => follow up next week'}},
+    {id:'t25', section:'II. PS CEO', source:'PS CEO_09 Oct', code:'A1', action:'RM resource plan for AP2027', detail:'Review RM headcount requirements and allocation approach.', pic:'C Vân Anh / MOA', start:'2024-09-01', end:'2024-09-08', status:'Done', notes:{10:'Reviewed SnS R1 internally. Finalize resource plan'}},
+    {id:'t26', section:'II. PS CEO', source:'PS CEO_09 Oct', code:'A2', action:'Assess profitability and investment for Bidding LSME & ESME credit', detail:'', pic:'BF', start:'2024-09-01', end:'2024-09-08', status:'Done', notes:{10:'BF done, put in Appendix'}},
+    // --- AP2027 / BAU ---
+    {id:'t27', section:'III. AP 2027 / BAU', source:'BusinessModel_09 Oct', code:'A1', action:'Business Model — Consolidate and circulate', detail:'Circulate to representatives of relevant teams for input and alignment.', pic:'Hiền', start:'2024-09-01', end:'2024-09-08', status:'Closed', notes:{10:'Finalized with input from other teams & SnS model'}},
+    {id:'t28', section:'III. AP 2027 / BAU', source:'BusinessModel_09 Oct', code:'A2', action:'AP target 1 page', detail:'Growth by product (bottom-up). Growth by persona (MSME, ESME, B2C…)', pic:'Hiền', start:'2024-09-01', end:'2024-09-08', status:'Closed', notes:{10:'Persona done. Add Bidding logic, review Lending target.'}},
+    {id:'t29', section:'III. AP 2027 / BAU', source:'BusinessModel_09 Oct', code:'A3', action:'SnS — Alignment session and finalize', detail:'Organize alignment session with BD, CSA, Solutions and Risk leaders. Finalize and circulate.', pic:'C Vân Anh', start:'2024-09-01', end:'2024-09-08', status:'Closed', notes:{10:'Finalized'}},
+    {id:'t30', section:'III. AP 2027 / BAU', source:'BAU', code:'—', action:'Customer visit plan', detail:'', pic:'Hiền & Henry', start:'2024-08-25', end:'2024-11-01', status:'In progress', notes:{5:'Bac Giang (canceled)', 6:'Bac Giang BBC'}},
+    {id:'t31', section:'III. AP 2027 / BAU', source:'BAU', code:'—', action:'Revise MFT document', detail:'Revise team document, rating… (If SME MFT)', pic:'Hiền', start:null, end:null, status:'In progress', notes:{16:'Operating model ver 1 done'}},
+    {id:'t32', section:'III. AP 2027 / BAU', source:'Ad-hoc', code:'—', action:'Budget proposal (H2/2026)', detail:'Meeting with CEO assistant for final approval.', pic:'CVM', start:'2024-08-28', end:'2024-08-30', status:'Done', notes:{5:'Approved'}},
+  ],
+  meetings: [
+    {id:'m1', title:'PS SME — 24 Sep 2024', date:'2024-09-24', type:'PS SME', transcript:'', mom:'', actions:[]},
+    {id:'m2', title:'PS CEO — 01 Oct 2024', date:'2024-10-01', type:'PS CEO', transcript:'', mom:'', actions:[]},
+  ],
+  monthCollapsed: {},
+  taskIdCounter: 33,
+  meetingIdCounter: 3,
+};
+
+// Load from localStorage
+try {
+  const saved = localStorage.getItem('sme-workplan-v2');
+  if (saved) { const p = JSON.parse(saved); if(p.tasks) Object.assign(DB, p); }
+} catch(e) {}
+
+function saveDB() {
+  try { localStorage.setItem('sme-workplan-v2', JSON.stringify(DB)); } catch(e){}
+}
+
+// =========================================================
+// UTILS
+// =========================================================
+function showToast(msg, dur=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    if(b.textContent.toLowerCase().includes(name === 'workplan' ? 'workplan' : name === 'meeting' ? 'meeting' : 'import'))
+      b.classList.add('active');
+  });
+  if(name === 'workplan') renderGantt();
+  if(name === 'meeting') renderMeetingList();
+}
+
+function formatDate(d) {
+  if(!d) return '—';
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+}
+
+function statusClass(s) {
+  const m = {
+    'Done':'pill-done','In progress':'pill-inprog','Pending':'pill-pending',
+    'Closed':'pill-closed','Not started':'pill-notstart','Delayed':'pill-delayed',
+    'Deprioritized':'pill-closed'
+  };
+  return m[s] || 'pill-notstart';
+}
+
+function weekInRange(wIdx, task) {
+  const w = WEEKS[wIdx];
+  if(!task.start && !task.end) return false;
+  const ws = task.start || task.end;
+  const we = task.end || task.start;
+  return w.start <= we && w.end >= ws;
+}
+
+function barClass(task, wIdx) {
+  if(!weekInRange(wIdx, task)) return '';
+  const st = (task.status||'').toLowerCase();
+  if(st === 'done' || st === 'closed') return 'bar-done';
+  if(st === 'in progress') return 'bar-prog';
+  return 'bar-plan';
+}
+
+// =========================================================
+// GANTT RENDER
+// =========================================================
+function renderGantt() {
+  const tbl = document.getElementById('gantt-table');
+  // Build month groups
+  const months = [];
+  let prev = null;
+  WEEKS.forEach((w, i) => {
+    if(DB.monthCollapsed[w.month] === undefined) DB.monthCollapsed[w.month] = false;
+    if(w.month !== prev) { months.push({month:w.month, start:i, count:1}); prev = w.month; }
+    else months[months.length-1].count++;
+  });
+
+  let html = '<thead>';
+  // Month row
+  html += '<tr><th class="col-source month-h">Source</th><th class="col-code month-h">Code</th><th class="col-action month-h">Action</th><th class="month-h">PIC</th><th class="month-h">Start</th><th class="month-h">End</th><th class="month-h">Status</th>';
+  WEEKS.forEach((w, i) => {
+    if(DB.monthCollapsed[w.month]) return;
+    if(months.find(m=>m.month===w.month&&m.start===i)) {
+      const m = months.find(m=>m.month===w.month);
+      const visible = WEEKS.filter((ww,ii)=>ww.month===w.month&&!DB.monthCollapsed[ww.month]).length;
+      html += `<th class="month-h" colspan="${visible}" style="cursor:pointer" onclick="toggleMonth('${w.month}')" title="Click to collapse">📅 ${w.month} ▾</th>`;
+    }
+  });
+  // Collapsed month stubs
+  const shownMonths = new Set();
+  WEEKS.forEach(w => {
+    if(DB.monthCollapsed[w.month] && !shownMonths.has(w.month)) {
+      shownMonths.add(w.month);
+      html += `<th class="month-h" onclick="toggleMonth('${w.month}')" style="cursor:pointer;min-width:36px" title="Click to expand">▸ ${w.month}</th>`;
+    }
+  });
+  html += '</tr>';
+  // Week row
+  html += '<tr><th class="col-source">Source</th><th class="col-code">Code</th><th class="col-action">Action</th><th class="col-pic">PIC</th><th class="col-start">Start</th><th class="col-end">End</th><th class="col-status">Status</th>';
+  WEEKS.forEach((w,i) => {
+    if(DB.monthCollapsed[w.month]) return;
+    html += `<th class="week-h col-week">${w.label}</th>`;
+  });
+  shownMonths.forEach(m => { html += `<th class="week-h" style="min-width:36px"></th>`; });
+  html += '</tr></thead><tbody>';
+
+  // Filter
+  const qEl = document.querySelector('.search-input');
+  const q = qEl ? qEl.value.toLowerCase() : '';
+  const fStatus = document.getElementById('filter-status')?.value||'';
+  const fPic = document.getElementById('filter-pic')?.value||'';
+  const fSection = document.getElementById('filter-section')?.value||'';
+
+  let visCount = 0;
+  DB.sections.forEach(section => {
+    if(fSection && fSection !== section) return;
+    const tasks = DB.tasks.filter(t => t.section === section);
+    if(!tasks.length) return;
+
+    html += `<tr class="section-row"><td colspan="${7 + WEEKS.filter(w=>!DB.monthCollapsed[w.month]).length + [...new Set(WEEKS.filter(w=>DB.monthCollapsed[w.month]).map(w=>w.month))].length}" class="col-source">
+      <div class="section-label">
+        <span>${section}</span>
+        <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="openAddTaskSection('${section.replace(/'/g,"\\'")}')">+ Add</button>
+      </div>
+    </td></tr>`;
+
+    tasks.forEach(task => {
+      const hidden = (q && !task.action.toLowerCase().includes(q) && !(task.detail||'').toLowerCase().includes(q) && !(task.pic||'').toLowerCase().includes(q))
+        || (fStatus && task.status !== fStatus)
+        || (fPic && task.pic !== fPic);
+      if(!hidden) visCount++;
+      html += `<tr class="data-row${hidden?' hidden-row':''}" data-id="${task.id}">
+        <td class="col-source"><div class="cell-pad"><span class="text-xs text-muted">${task.source}</span></div></td>
+        <td class="col-code"><div class="cell-pad"><span style="font-weight:600;font-variant-numeric:tabular-nums">${task.code}</span></div></td>
+        <td class="col-action">
+          <div class="cell-pad">
+            <div class="action-title">${task.action}</div>
+            ${task.detail?`<div class="action-detail">${task.detail.substring(0,100)}${task.detail.length>100?'…':''}</div>`:''}
+          </div>
+        </td>
+        <td class="col-pic"><div class="cell-pad">${task.pic||'—'}</div></td>
+        <td class="col-start"><div class="cell-pad">${formatDate(task.start)}</div></td>
+        <td class="col-end"><div class="cell-pad">${formatDate(task.end)}</div></td>
+        <td class="col-status"><div class="cell-pad"><span class="pill ${statusClass(task.status)}">${task.status||'—'}</span></div></td>`;
+
+      WEEKS.forEach((w, wIdx) => {
+        if(DB.monthCollapsed[w.month]) return;
+        const bc = barClass(task, wIdx);
+        const note = task.notes && task.notes[wIdx];
+        const noteHtml = note ? `<span class="update-txt${note.startsWith('[RED]')?' red':''}${note.includes('[B]')?' bold':''}">${note.replace('[RED]','').replace('[B]','').replace('[/B]','').trim()}</span>` : '';
+        html += `<td class="col-week"><div class="week-cell ${bc}" onclick="openWeekEdit('${task.id}',${wIdx},'${w.label}')">${noteHtml}</div></td>`;
+      });
+      // Collapsed month stubs
+      const shownM2 = new Set();
+      WEEKS.forEach(w => {
+        if(DB.monthCollapsed[w.month] && !shownM2.has(w.month)) {
+          shownM2.add(w.month);
+          html += `<td style="min-width:36px;background:var(--surface-2)"></td>`;
+        }
+      });
+      html += `</tr>`;
+    });
+  });
+
+  html += '</tbody>';
+  tbl.innerHTML = html;
+  document.getElementById('row-count').textContent = `${visCount} actions`;
+
+  // Build filter selects
+  const pics = [...new Set(DB.tasks.map(t=>t.pic).filter(Boolean))].sort();
+  const picSel = document.getElementById('filter-pic');
+  if(picSel && picSel.options.length <= 1) {
+    pics.forEach(p => { const o = document.createElement('option'); o.value=p; o.textContent=p; picSel.appendChild(o); });
+  }
+  const sectionSel = document.getElementById('filter-section');
+  if(sectionSel && sectionSel.options.length <= 1) {
+    DB.sections.forEach(s => { const o = document.createElement('option'); o.value=s; o.textContent=s; sectionSel.appendChild(o); });
+  }
+}
+
+function toggleMonth(month) {
+  DB.monthCollapsed[month] = !DB.monthCollapsed[month];
+  renderGantt();
+}
+
+function filterGantt() { renderGantt(); }
+
+// =========================================================
+// WEEK CELL EDIT
+// =========================================================
+let _weekTask = null, _weekIdx = null;
+function openWeekEdit(taskId, wIdx, wLabel) {
+  _weekTask = taskId; _weekIdx = wIdx;
+  const task = DB.tasks.find(t=>t.id===taskId);
+  document.getElementById('modal-week-title').textContent = `${wLabel} — ${task.code} ${task.action.substring(0,30)}`;
+  const note = task.notes && task.notes[wIdx] || '';
+  document.getElementById('week-edit-area').value = note.replace('[RED]','').replace('[B]','').replace('[/B]','').trim();
+  openModal('modal-week');
+}
+function saveWeekNote() {
+  const task = DB.tasks.find(t=>t.id===_weekTask);
+  const val = document.getElementById('week-edit-area').value.trim();
+  if(!task.notes) task.notes={};
+  task.notes[_weekIdx] = val;
+  saveDB(); renderGantt(); closeModal('modal-week');
+  showToast('✅ Week note saved');
+}
+function clearWeekNote() {
+  const task = DB.tasks.find(t=>t.id===_weekTask);
+  if(task.notes) delete task.notes[_weekIdx];
+  saveDB(); renderGantt(); closeModal('modal-week');
+}
+function fmtBold() {
+  const a = document.getElementById('week-edit-area');
+  const sel = a.value.substring(a.selectionStart, a.selectionEnd);
+  if(sel) {
+    a.setRangeText('[B]'+sel+'[/B]', a.selectionStart, a.selectionEnd, 'end');
+  }
+}
+function fmtRed() {
+  const a = document.getElementById('week-edit-area');
+  const cur = a.value;
+  if(!cur.startsWith('[RED]')) a.value = '[RED]' + cur;
+}
+function fmtBlack() {
+  const a = document.getElementById('week-edit-area');
+  a.value = a.value.replace('[RED]','');
+}
+
+// =========================================================
+// ADD / SAVE TASK
+// =========================================================
+let _editingTaskId = null;
+function openAddTask() {
+  _editingTaskId = null;
+  document.getElementById('modal-task-title').textContent = 'Add Task';
+  document.getElementById('task-code').value='';
+  document.getElementById('task-action').value='';
+  document.getElementById('task-detail').value='';
+  document.getElementById('task-pic').value='';
+  document.getElementById('task-start').value='';
+  document.getElementById('task-end').value='';
+  document.getElementById('task-status').value='Not started';
+  buildSectionSelect(DB.sections[0]);
+  openModal('modal-task');
+}
+function openAddTaskSection(section) {
+  openAddTask();
+  document.getElementById('task-section').value = section;
+}
+function buildSectionSelect(selected) {
+  const sel = document.getElementById('task-section');
+  sel.innerHTML = '';
+  DB.sections.forEach(s => { const o=document.createElement('option'); o.value=s; o.textContent=s; if(s===selected) o.selected=true; sel.appendChild(o); });
+}
+function saveTask() {
+  const action = document.getElementById('task-action').value.trim();
+  if(!action) { showToast('❌ Action title required'); return; }
+  const task = {
+    id: _editingTaskId || ('t'+DB.taskIdCounter++),
+    section: document.getElementById('task-section').value,
+    source: 'Manual',
+    code: document.getElementById('task-code').value.trim() || '—',
+    action,
+    detail: document.getElementById('task-detail').value.trim(),
+    pic: document.getElementById('task-pic').value.trim(),
+    start: document.getElementById('task-start').value || null,
+    end: document.getElementById('task-end').value || null,
+    status: document.getElementById('task-status').value,
+    notes: {}
+  };
+  if(_editingTaskId) {
+    const idx = DB.tasks.findIndex(t=>t.id===_editingTaskId);
+    DB.tasks[idx] = {...DB.tasks[idx], ...task};
+  } else {
+    DB.tasks.push(task);
+  }
+  saveDB(); renderGantt(); closeModal('modal-task');
+  showToast(_editingTaskId ? '✅ Task updated' : '✅ Task added to workplan');
+}
+
+// =========================================================
+// SHARE
+// =========================================================
+function openShare() {
+  const data = btoa(encodeURIComponent(JSON.stringify({
+    tasks: DB.tasks.slice(0,20), // keep small for URL
+    sections: DB.sections,
+    generated: new Date().toISOString()
+  })));
+  const url = location.href.split('#')[0] + '#share=' + data.substring(0,200);
+  document.getElementById('share-url-display').textContent =
+    'Share: This workplan has ' + DB.tasks.length + ' actions across ' + DB.sections.length + ' sections. Copy the page URL to share — all data is stored in this browser. For team sharing, export and send the HTML file.';
+  openModal('modal-share');
+}
+function copyShareLink() {
+  const text = `SME Workplan — ${DB.tasks.length} actions across ${DB.sections.join(', ')}. Data: ${DB.tasks.filter(t=>t.status==='Done').length} Done, ${DB.tasks.filter(t=>t.status==='In progress').length} In Progress, ${DB.tasks.filter(t=>['Pending','Not started','Delayed'].includes(t.status)).length} Open.`;
+  if(navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('📋 Summary copied!')).catch(()=>showToast('Select text to copy'));
+  } else {
+    showToast('Select the text to copy');
+  }
+}
+
+// =========================================================
+// MEETINGS
+// =========================================================
+let _activeMeetingId = null;
+let _recognition = null;
+let _isRecording = false;
+
+function renderMeetingList() {
+  const list = document.getElementById('meeting-list');
+  list.innerHTML = '';
+  DB.meetings.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'meeting-item' + (m.id === _activeMeetingId ? ' active' : '');
+    div.innerHTML = `<div class="m-title">${m.title}</div>
+      <div class="m-meta">📅 ${m.date} · ${m.type}
+        ${m.mom ? '<span class="m-badge pill pill-done" style="margin-left:4px">MoM ✓</span>' : ''}
+        ${m.actions.length ? `<span class="m-badge pill pill-inprog" style="margin-left:4px">${m.actions.length} actions</span>` : ''}
+      </div>`;
+    div.onclick = () => { _activeMeetingId = m.id; renderMeetingList(); renderMeetingDetail(); };
+    list.appendChild(div);
+  });
+}
+
+function renderMeetingDetail() {
+  const m = DB.meetings.find(m=>m.id===_activeMeetingId);
+  if(!m) return;
+  const pane = document.getElementById('meeting-detail-inner');
+  pane.innerHTML = `
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+    <div>
+      <h4 class="section-h" style="margin-bottom:2px">${m.title}</h4>
+      <span class="text-xs text-muted">${m.date} · ${m.type}</span>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="deleteMeeting('${m.id}')">🗑 Delete</button>
+    </div>
+  </div>
+
+  <!-- Recording -->
+  <div class="record-widget">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+      <span style="font-weight:700;font-size:13px">🎙 Recording</span>
+      <select class="lang-select" id="rec-lang">
+        <option value="vi-VN">🇻🇳 Tiếng Việt</option>
+        <option value="en-US">🇺🇸 English</option>
+      </select>
+    </div>
+    <div class="record-controls">
+      <button class="record-btn rec-start" id="rec-btn" onclick="toggleRecording('${m.id}')">▶</button>
+      <span class="record-status" id="rec-status">Ready to record</span>
+    </div>
+    <textarea id="transcript-${m.id}" class="transcript-area" placeholder="Transcript appears here as you speak, or paste manually...">${m.transcript||''}</textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="generateMoM('${m.id}')">🤖 Generate MoM (Bilingual)</button>
+      <button class="btn btn-ghost btn-sm" onclick="saveTranscript('${m.id}')">💾 Save Transcript</button>
+    </div>
+  </div>
+
+  <!-- MoM Output -->
+  ${m.mom ? `
+  <div style="margin-bottom:20px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <h4 class="section-h" style="margin:0">📋 Minutes of Meeting</h4>
+      <button class="btn btn-ghost btn-sm" onclick="extractActionsFromMoM('${m.id}')">🔍 Extract Actions</button>
+      <button class="btn btn-ghost btn-sm" onclick="copyMoM('${m.id}')">📋 Copy</button>
+    </div>
+    <div class="mom-output" id="mom-${m.id}">${m.mom}</div>
+  </div>` : ''}
+
+  <!-- Extracted Actions -->
+  ${m.actions && m.actions.length ? `
+  <div>
+    <h4 class="section-h">✅ Extracted Actions — Confirm to Add</h4>
+    <div class="action-extract-list" id="actions-${m.id}">
+      ${m.actions.map((a,i) => `
+        <div class="action-extract-item">
+          <input type="checkbox" id="ac-${m.id}-${i}" ${a.confirmed?'checked':''} onchange="toggleActionCheck('${m.id}',${i},this.checked)">
+          <div class="action-extract-body">
+            <div class="ae-title">${a.action}</div>
+            <div class="ae-meta">PIC: ${a.pic||'TBD'} · Due: ${a.due||'TBD'}</div>
+            ${a.detail?`<div class="ae-meta" style="margin-top:2px">${a.detail}</div>`:''}
+          </div>
+        </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-primary" onclick="confirmActions('${m.id}')">✅ Add Selected to Workplan</button>
+      <button class="btn btn-ghost" onclick="clearMeetingActions('${m.id}')">Clear</button>
+    </div>
+  </div>` : ''}
+  `;
+}
+
+function toggleRecording(mId) {
+  if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    showToast('⚠️ Web Speech API requires Chrome or Edge browser');
+    return;
+  }
+  if(_isRecording) {
+    stopRecording();
+  } else {
+    startRecording(mId);
+  }
+}
+
+function startRecording(mId) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  _recognition = new SpeechRec();
+  _recognition.continuous = true;
+  _recognition.interimResults = true;
+  _recognition.lang = document.getElementById('rec-lang')?.value || 'vi-VN';
+  const ta = document.getElementById('transcript-'+mId);
+  const btn = document.getElementById('rec-btn');
+  const status = document.getElementById('rec-status');
+  let finalText = ta.value || '';
+
+  _recognition.onresult = (e) => {
+    let interim = '';
+    for(let i=e.resultIndex; i<e.results.length; i++) {
+      if(e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
+      else interim += e.results[i][0].transcript;
+    }
+    ta.value = finalText + interim;
+  };
+  _recognition.onerror = (e) => {
+    showToast('⚠️ Speech recognition error: ' + e.error);
+    stopRecording();
+  };
+  _recognition.onend = () => {
+    if(_isRecording) _recognition.start(); // keep going
+  };
+  _recognition.start();
+  _isRecording = true;
+  btn.textContent = '⏹';
+  btn.className = 'record-btn rec-stop';
+  status.textContent = '● Recording...';
+  status.className = 'record-status recording';
+}
+
+function stopRecording() {
+  if(_recognition) { _recognition.stop(); _recognition = null; }
+  _isRecording = false;
+  const btn = document.getElementById('rec-btn');
+  const status = document.getElementById('rec-status');
+  if(btn) { btn.textContent = '▶'; btn.className = 'record-btn rec-start'; }
+  if(status) { status.textContent = 'Recording stopped'; status.className = 'record-status'; }
+}
+
+function saveTranscript(mId) {
+  const m = DB.meetings.find(m=>m.id===mId);
+  const ta = document.getElementById('transcript-'+mId);
+  if(m && ta) { m.transcript = ta.value; saveDB(); showToast('💾 Transcript saved'); }
+}
+
+function generateMoM(mId) {
+  const m = DB.meetings.find(m=>m.id===mId);
+  const ta = document.getElementById('transcript-'+mId);
+  const transcript = (ta ? ta.value : m.transcript || '').trim();
+  if(!transcript) { showToast('⚠️ Please add transcript first'); return; }
+
+  // Generate structured bilingual MoM from transcript
+  const lines = transcript.split('\n').filter(l=>l.trim());
+  const date = m.date || new Date().toISOString().slice(0,10);
+  const dateStr = new Date(date+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+
+  // Parse topics and actions from transcript
+  const actionKeywords = ['action','cần','todo','phải','sẽ làm','next step','follow up','assign','deadline','responsible'];
+  const potentialActions = lines.filter(l =>
+    actionKeywords.some(k => l.toLowerCase().includes(k)) || l.match(/^[-•*]\s|^\d+\./));
+
+  const mom = `MINUTES OF MEETING — ${m.type.toUpperCase()}
+Biên bản cuộc họp — ${m.type}
+
+📅 Date / Ngày: ${dateStr}
+📋 Meeting / Cuộc họp: ${m.title}
+✍️ Prepared by / Người lập biên bản: SME Division
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Key: G - Guidance  |  I - Information  |  A - Action  |  D - Decision
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+I. AGENDA / NỘI DUNG THẢO LUẬN
+─────────────────────────────────────────────────────
+${lines.slice(0, Math.min(8, lines.length)).map((l, i) =>
+  `${i+1}. [I] ${l.trim()}`
+).join('\n')}
+
+II. KEY DISCUSSIONS & DECISIONS / THẢO LUẬN VÀ QUYẾT ĐỊNH
+─────────────────────────────────────────────────────
+No. | Nội dung thảo luận / Discussion Content          | PIC    | Timeline
+─────────────────────────────────────────────────────
+${potentialActions.length > 0
+  ? potentialActions.slice(0,5).map((l,i) =>
+    `${i+1}.  | [A] ${l.trim().substring(0, 60).padEnd(50)} | TBD    | TBD`
+  ).join('\n')
+  : '1.  | [I] Refer to full transcript for discussion details   | —      | —'
+}
+
+III. ACTION ITEMS / DANH SÁCH HÀNH ĐỘNG
+─────────────────────────────────────────────────────
+${potentialActions.length > 0
+  ? potentialActions.slice(0,8).map((l,i) =>
+    `A${i+1}. [A] ${l.trim()}`
+  ).join('\n')
+  : 'Please review transcript and confirm action items.'
+}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Next meeting / Họp tiếp theo: TBD
+Prepared: SME Division · ${dateStr}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+
+  m.mom = mom;
+  if(ta) m.transcript = ta.value;
+  saveDB();
+  renderMeetingDetail();
+  showToast('✅ MoM generated!');
+}
+
+function extractActionsFromMoM(mId) {
+  const m = DB.meetings.find(m=>m.id===mId);
+  if(!m.mom && !m.transcript) { showToast('⚠️ No MoM or transcript to extract from'); return; }
+  const src = m.mom || m.transcript;
+  const lines = src.split('\n');
+  const actions = [];
+  lines.forEach(line => {
+    const aMatch = line.match(/^A(\d+)\.\s*\[A\]\s*(.+)/);
+    const actMatch = line.match(/\[A\]\s+(.{10,})/);
+    const bulletMatch = line.match(/^[-•*]\s+(.{10,})/);
+    if(aMatch) {
+      actions.push({ action: aMatch[2].trim(), pic: 'TBD', due: 'TBD', detail: '', confirmed: true });
+    } else if(actMatch && !actions.find(a=>a.action===actMatch[1].trim())) {
+      actions.push({ action: actMatch[1].trim().substring(0,120), pic: 'TBD', due: 'TBD', detail: '', confirmed: true });
+    } else if(bulletMatch && bulletMatch[1].length > 20 && actions.length < 10) {
+      actions.push({ action: bulletMatch[1].trim().substring(0,120), pic: 'TBD', due: 'TBD', detail: '', confirmed: false });
+    }
+  });
+  if(actions.length === 0) {
+    showToast('⚠️ No clear action items found. Try adding [A] markers to your transcript.');
+    return;
+  }
+  m.actions = actions;
+  saveDB();
+  renderMeetingDetail();
+  showToast(`✅ Found ${actions.length} action items — review and confirm`);
+}
+
+function toggleActionCheck(mId, idx, checked) {
+  const m = DB.meetings.find(m=>m.id===mId);
+  if(m && m.actions[idx]) m.actions[idx].confirmed = checked;
+  saveDB();
+}
+
+function confirmActions(mId) {
+  const m = DB.meetings.find(m=>m.id===mId);
+  const confirmed = m.actions.filter(a=>a.confirmed);
+  if(!confirmed.length) { showToast('⚠️ No actions selected'); return; }
+  confirmed.forEach(a => {
+    DB.tasks.push({
+      id: 't'+DB.taskIdCounter++,
+      section: m.type === 'PS CEO' ? 'II. PS CEO' : 'I. PS SME',
+      source: m.title,
+      code: 'A'+DB.taskIdCounter,
+      action: a.action,
+      detail: a.detail||'',
+      pic: a.pic||'TBD',
+      start: null,
+      end: a.due && a.due !== 'TBD' ? a.due : null,
+      status: 'Not started',
+      notes: {}
+    });
+  });
+  m.actions = [];
+  saveDB();
+  renderMeetingDetail();
+  showToast(`✅ ${confirmed.length} action(s) added to workplan!`);
+}
+
+function clearMeetingActions(mId) {
+  const m = DB.meetings.find(m=>m.id===mId);
+  if(m) { m.actions=[]; saveDB(); renderMeetingDetail(); }
+}
+
+function copyMoM(mId) {
+  const m = DB.meetings.find(m=>m.id===mId);
+  if(m && navigator.clipboard) {
+    navigator.clipboard.writeText(m.mom).then(()=>showToast('📋 MoM copied!')).catch(()=>showToast('Select the MoM text to copy'));
+  }
+}
+
+function deleteMeeting(mId) {
+  DB.meetings = DB.meetings.filter(m=>m.id!==mId);
+  _activeMeetingId = null;
+  saveDB();
+  renderMeetingList();
+  document.getElementById('meeting-detail-inner').innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--fg-3)"><div style="font-size:40px;margin-bottom:12px">🎙</div><div style="font-size:14px;font-weight:600">Select or create a meeting</div></div>';
+}
+
+function newMeeting() {
+  const today = new Date().toISOString().slice(0,10);
+  document.getElementById('new-meeting-date').value = today;
+  document.getElementById('new-meeting-title').value = '';
+  openModal('modal-meeting');
+}
+
+function createMeeting() {
+  const title = document.getElementById('new-meeting-title').value.trim();
+  const date = document.getElementById('new-meeting-date').value;
+  const type = document.getElementById('new-meeting-type').value;
+  if(!title) { showToast('❌ Title required'); return; }
+  const m = {id:'m'+DB.meetingIdCounter++, title, date, type, transcript:'', mom:'', actions:[]};
+  DB.meetings.push(m);
+  _activeMeetingId = m.id;
+  saveDB();
+  closeModal('modal-meeting');
+  renderMeetingList();
+  renderMeetingDetail();
+}
+
+// =========================================================
+// IMPORT MoM
+// =========================================================
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if(file) readImportFile(file);
+}
+function handleDragOver(e) {
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.add('drag-over');
+}
+function handleDragLeave(e) {
+  document.getElementById('upload-zone').classList.remove('drag-over');
+}
+function handleFileUpload(e) {
+  const file = e.target.files[0];
+  if(file) readImportFile(file);
+}
+function readImportFile(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById('import-text').value = e.target.result;
+    showToast('📄 File loaded — click Extract Actions');
+  };
+  reader.readAsText(file);
+}
+
+function extractFromImport() {
+  const text = document.getElementById('import-text').value.trim();
+  if(!text) { showToast('⚠️ Paste or upload a MoM first'); return; }
+
+  const lines = text.split('\n');
+  const actions = [];
+  const actionPatterns = [
+    /^A\d+[\.\)]\s*\[A\]\s*(.+)/,
+    /\[A\]\s+(.{10,})/,
+    /^[-•*]\s+\[A\]\s*(.+)/,
+    /action[:\s]+(.{10,})/i,
+    /cần\s+(.{10,})/i,
+    /^[-•*]\s+(.{20,})/,
+  ];
+
+  lines.forEach(line => {
+    for(const pat of actionPatterns) {
+      const m = line.match(pat);
+      if(m && !actions.find(a=>a.action.includes(m[1].trim().substring(0,30)))) {
+        // Try to extract PIC and deadline
+        const picM = line.match(/PIC[:\s]+([A-Z][a-zA-Z\s\/]+?)[\s\|,]/);
+        const dueM = line.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{1,2}\s+\w+\s+\d{4})/);
+        actions.push({
+          action: m[1].trim().substring(0, 150),
+          pic: picM ? picM[1].trim() : 'TBD',
+          due: dueM ? dueM[1] : 'TBD',
+          detail: '',
+          confirmed: true
+        });
+        break;
+      }
+    }
+  });
+
+  if(!actions.length) {
+    showToast('⚠️ No clear actions found. Add [A] tags before action items and try again.');
+    return;
+  }
+
+  // Render confirm list
+  const list = document.getElementById('import-action-list');
+  list.innerHTML = actions.map((a,i) => `
+    <div class="action-extract-item">
+      <input type="checkbox" id="imp-${i}" checked>
+      <div class="action-extract-body">
+        <div class="ae-title">${a.action}</div>
+        <div class="ae-meta">PIC: ${a.pic} · Due: ${a.due}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('import-results').style.display = 'block';
+  window._importActions = actions;
+  showToast(`✅ Found ${actions.length} actions — confirm to add`);
+}
+
+function confirmImportActions() {
+  const actions = window._importActions || [];
+  let added = 0;
+  actions.forEach((a,i) => {
+    if(document.getElementById('imp-'+i)?.checked) {
+      DB.tasks.push({
+        id:'t'+DB.taskIdCounter++, section: DB.sections[0],
+        source:'Import', code:'A'+DB.taskIdCounter,
+        action:a.action, detail:a.detail||'', pic:a.pic||'TBD',
+        start:null, end: a.due !== 'TBD' ? null : null,
+        status:'Not started', notes:{}
+      });
+      added++;
+    }
+  });
+  saveDB();
+  document.getElementById('import-results').style.display='none';
+  document.getElementById('import-text').value='';
+  showToast(`✅ ${added} action(s) added to workplan!`);
+}
+
+// =========================================================
+// INIT
+// =========================================================
+renderGantt();
+renderMeetingList();
+
+// Close modals on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(bd => {
+  bd.addEventListener('click', e => { if(e.target === bd) bd.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
