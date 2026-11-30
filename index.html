@@ -1,23 +1,1586 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#c00000" />
-    <meta name="description" content="Ghi âm cuộc họp, tạo biên bản MoM tự động và quản lý action trên Gantt chart tuần." />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <title>SME Workplan</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SME Workplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ TOKENS ═══ */
+:root{
+  --bg:#f5f6f8;--surface:#fff;--surface-2:#f0f1f3;--border:#e3e5e9;--border-2:#d0d3da;
+  --fg:#111318;--fg-2:#4a5068;--fg-3:#9099b2;
+  --accent:#c00000;--accent-bg:#fef2f2;--accent-light:#fca5a5;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --green:#16a34a;--green-bg:#f0fdf4;
+  --amber:#d97706;--amber-bg:#fffbeb;
+  --radius:8px;--radius-sm:5px;--radius-lg:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.12);
+  --font:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0f1117;--surface:#1a1d27;--surface-2:#232736;--border:#2e3347;--border-2:#3d4360;
+  --fg:#e8eaf2;--fg-2:#9099b2;--fg-3:#5a6280;
+  --accent:#ef4444;--accent-bg:#2d1515;
+  --purple-bg:#1e1535;--green-bg:#0d1f14;--amber-bg:#1f1a0d;
+  color-scheme:dark;
+}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--font);font-size:13px;color:var(--fg);background:var(--bg)}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+input,select,textarea{color:var(--fg);background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius-sm);outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical}
+
+/* ═══ LAYOUT ═══ */
+#app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topnav{display:flex;align-items:center;gap:8px;padding:0 12px;height:48px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;position:relative;z-index:50}
+.brand{font-weight:700;font-size:14px;color:var(--accent);letter-spacing:-.3px;cursor:pointer;white-space:nowrap;margin-right:4px}
+.nav-tabs{display:flex;gap:1px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:6px 14px;border-radius:var(--radius-sm);border:none;background:none;color:var(--fg-2);font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .15s}
+.nav-tab:hover{color:var(--fg);background:var(--surface-2)}
+.nav-tab.active{color:var(--accent);background:var(--accent-bg);font-weight:600}
+.nav-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.content-area{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.tab-panel{display:none;flex:1;overflow:hidden;flex-direction:column}
+.tab-panel.active{display:flex}
+.scroll-y{overflow-y:auto;flex:1;padding:16px}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-sm);border:1px solid transparent;font-size:12.5px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover:not(:disabled){background:#a80000}
+.btn-secondary{background:var(--surface);color:var(--fg);border-color:var(--border-2)}
+.btn-secondary:hover:not(:disabled){background:var(--surface-2)}
+.btn-ghost{background:none;color:var(--fg-2);border-color:transparent}
+.btn-ghost:hover:not(:disabled){background:var(--surface-2);color:var(--fg)}
+.btn-purple{background:var(--purple);color:#fff;border-color:var(--purple)}
+.btn-purple:hover:not(:disabled){background:#6d28d9}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-xs{padding:2px 8px;font-size:11px}
+.btn-icon{padding:5px;border-radius:var(--radius-sm);background:none;border:none;cursor:pointer;color:var(--fg-3);display:inline-flex;transition:all .15s}
+.btn-icon:hover{background:var(--surface-2);color:var(--fg)}
+
+/* ═══ BADGE / PILL ═══ */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid transparent}
+.badge-ns{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+.badge-ip{background:#eff6ff;color:#2563eb;border-color:#bfdbfe}
+.badge-pd{background:var(--amber-bg);color:var(--amber);border-color:#fde68a}
+.badge-dn{background:var(--green-bg);color:var(--green);border-color:#bbf7d0}
+.badge-dl{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+.badge-cl{background:var(--surface-2);color:var(--fg-3);border-color:var(--border)}
+
+/* ═══ GANTT TABLE ═══ */
+.gantt-toolbar{padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid var(--border);flex-shrink:0;background:var(--surface)}
+.gantt-wrap{flex:1;overflow:auto;position:relative}
+.gantt-table{border-collapse:collapse;min-width:max-content;width:100%}
+.gantt-table th,
+.gantt-table td{padding:0;vertical-align:top;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.gantt-table th{background:var(--surface);position:sticky;top:0;z-index:30;font-weight:600;font-size:11.5px;color:var(--fg-2);text-align:left;white-space:nowrap}
+.gh{padding:5px 8px}
+.gc{padding:5px 8px}
+/* freeze columns */
+.col-src{width:90px;min-width:90px;position:sticky;left:0;z-index:20;background:var(--surface)}
+.col-code{width:52px;min-width:52px;position:sticky;left:90px;z-index:20;background:var(--surface)}
+.col-action{width:260px;min-width:220px;position:sticky;left:142px;z-index:20;background:var(--surface)}
+.col-pic{width:90px;min-width:90px}
+.col-status{width:110px;min-width:110px}
+.col-week{width:112px;min-width:112px;text-align:center}
+/* section row */
+.section-row td{background:var(--surface-2);font-weight:600;font-size:12px;color:var(--fg-2);padding:5px 8px;position:sticky;left:0}
+/* month header */
+.month-header{text-align:center;font-size:11px;font-weight:600;color:var(--fg-3);background:var(--surface);border-bottom:1px solid var(--border)}
+/* current week highlight */
+.week-current{background:var(--accent-bg)!important}
+.week-current-h{background:var(--accent-bg)!important;color:var(--accent)!important}
+/* progress bar in week cells */
+.bar-ip{background:#eff6ff;border-left:3px solid #3b82f6}
+.bar-dn{background:var(--green-bg);border-left:3px solid var(--green)}
+.bar-dl{background:#fef2f2;border-left:3px solid #ef4444}
+.note-cell{font-size:11.5px;line-height:1.4;color:var(--fg-2);cursor:pointer;min-height:36px;padding:4px 6px!important}
+.note-cell:hover{background:var(--surface-2)}
+.note-cell.red{color:#dc2626}
+.note-cell.bold{font-weight:600}
+/* row hover */
+.gantt-table tbody tr:hover .col-src,
+.gantt-table tbody tr:hover .col-code,
+.gantt-table tbody tr:hover .col-action{background:#fafbfd}
+/* action text */
+.action-en{font-size:12.5px;font-weight:500;line-height:1.3;color:var(--fg)}
+.action-vi{font-size:11.5px;color:var(--fg-3);margin-top:2px}
+.overdue-row .action-en{color:#dc2626}
+
+/* ═══ STATUS SELECT ═══ */
+.status-sel{font-size:11.5px;padding:2px 6px;border-radius:20px;border:1px solid var(--border-2);cursor:pointer;width:100%}
+
+/* ═══ SEARCH / FILTER ═══ */
+.search-box{position:relative;flex:1;min-width:160px;max-width:280px}
+.search-box input{width:100%;padding:5px 8px 5px 30px;border-radius:var(--radius-sm)}
+.search-icon{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--fg-3);pointer-events:none}
+.filter-sel{padding:5px 8px;border-radius:var(--radius-sm);font-size:12px;min-width:90px;max-width:140px}
+.status-pill{padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-size:11.5px;font-weight:500;cursor:pointer;transition:all .15s;color:var(--fg-2)}
+.status-pill:hover{background:var(--surface-2)}
+.status-pill.active{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+
+/* ═══ MEETING LIST ═══ */
+.meetings-layout{display:flex;flex:1;overflow:hidden}
+.meet-list{width:220px;min-width:200px;border-right:1px solid var(--border);overflow-y:auto;padding:8px;flex-shrink:0;background:var(--surface)}
+.meet-item{padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;margin-bottom:2px}
+.meet-item:hover{background:var(--surface-2)}
+.meet-item.active{background:var(--accent-bg);border:1px solid var(--accent-light)}
+.meet-item-title{font-size:12.5px;font-weight:500;color:var(--fg);line-height:1.3}
+.meet-item-meta{font-size:11px;color:var(--fg-3);margin-top:2px}
+.meet-detail{flex:1;overflow-y:auto;padding:20px}
+.meet-empty{flex:1;display:grid;place-items:center;color:var(--fg-3);font-size:13px}
+/* recording button */
+.rec-btn{width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s;flex-shrink:0}
+.rec-btn.idle{background:var(--accent);color:#fff}
+.rec-btn.idle:hover{background:#a80000;transform:scale(1.05)}
+.rec-btn.recording{background:#ef4444;color:#fff;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+/* mic level */
+.mic-bar{width:48px;height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:4px}
+.mic-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .05s}
+/* MoM display */
+.mom-block{background:var(--surface-2);border-radius:var(--radius);padding:14px 16px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow-y:auto}
+.mom-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:11.5px}
+.mom-legend span{padding:2px 8px;border-radius:4px;font-weight:600}
+.leg-g{background:#eff6ff;color:#2563eb}
+.leg-i{background:var(--surface-2);color:var(--fg-2)}
+.leg-a{background:var(--accent-bg);color:var(--accent)}
+.leg-d{background:var(--green-bg);color:var(--green)}
+
+/* ═══ IMPORT ═══ */
+.import-wrap{max-width:720px;margin:0 auto}
+.upload-zone{border:2px dashed var(--border-2);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--surface)}
+.upload-zone:hover,.upload-zone.drag-over{border-color:var(--accent);background:var(--accent-bg)}
+.action-list{display:flex;flex-direction:column;gap:6px}
+.action-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--surface-2);border-radius:var(--radius-sm);border:1px solid var(--border)}
+.action-item input[type=checkbox]{margin-top:3px;accent-color:var(--accent);flex-shrink:0}
+.ab-title{font-size:12.5px;font-weight:500;line-height:1.4}
+.ab-meta{font-size:11.5px;color:var(--fg-3);margin-top:3px}
+.ab-note{margin-top:6px}
+.ab-note textarea{width:100%;font-size:11.5px;padding:5px 8px;border-radius:var(--radius-sm)}
+
+/* ═══ SETTINGS ═══ */
+.settings-wrap{max-width:560px;margin:0 auto}
+.settings-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.settings-label{font-size:11.5px;font-weight:600;color:var(--fg-2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+
+/* ═══ MODALS ═══ */
+.modal-bd{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-bd.open{opacity:1;pointer-events:auto}
+.modal{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal-sm{max-width:360px}
+.modal-lg{max-width:680px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal-title{font-size:14px;font-weight:600}
+.modal-body{padding:20px}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--border)}
+.form-row{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:500;color:var(--fg-2);margin-bottom:5px}
+.form-input{width:100%;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-2)}
+.form-input:focus{border-color:var(--accent);outline:none}
+.form-select{width:100%;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-2);background:var(--surface)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* note editor in modal */
+.note-editor-wrap{position:absolute;z-index:100;background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:10px;min-width:220px;max-width:280px}
+.note-editor-wrap textarea{width:100%;min-height:60px;font-size:12px;padding:6px 8px;border-radius:var(--radius-sm)}
+.note-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+
+/* ═══ TOAST ═══ */
+#toast-container{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.toast{background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:var(--radius);font-size:12.5px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(8px);transition:all .2s;pointer-events:none;max-width:320px}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ═══ UTILS ═══ */
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}
+.gap-2{gap:8px}.gap-3{gap:12px}.mt-1{margin-top:4px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}
+.mb-2{margin-bottom:8px}.ml-auto{margin-left:auto}
+.text-xs{font-size:11.5px}.text-sm{font-size:12.5px}.text-muted{color:var(--fg-3)}
+.font-semi{font-weight:600}.section-title{font-size:13px;font-weight:600;margin-bottom:10px}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--border-2);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip-group{display:flex;flex-wrap:wrap;gap:4px}
+.info-banner{background:var(--accent-bg);border:1px solid var(--accent-light);border-radius:var(--radius-sm);padding:8px 12px;font-size:12px;color:var(--accent)}
+.info-banner.purple{background:var(--purple-bg);border-color:#c4b5fd;color:var(--purple)}
+.info-banner.green{background:var(--green-bg);border-color:#bbf7d0;color:var(--green)}
+.row-count{font-size:11.5px;color:var(--fg-3)}
+
+/* ═══ SHARE PAGE ═══ */
+.share-header{text-align:center;padding:32px 20px 20px;border-bottom:1px solid var(--border)}
+.share-logo{font-size:20px;font-weight:700;color:var(--accent)}
+
+/* ═══ DETAIL PANEL ═══ */
+.detail-panel{position:fixed;right:0;top:0;bottom:0;width:360px;background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);z-index:150;transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:0}
+.detail-panel.open{transform:translateX(0)}
+.detail-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--surface);z-index:10}
+.detail-body{padding:16px}
+.detail-field{margin-bottom:14px}
+.detail-field-label{font-size:11.5px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.detail-field-val{font-size:13px;color:var(--fg)}
+
+/* ═══ WEEKLY BRIEF ═══ */
+.brief-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px}
+
+@media(max-width:640px){
+  .col-action{width:180px;min-width:160px}
+  .col-src{width:72px;min-width:72px}
+  .col-code{left:72px}
+  .col-action{left:124px}
+  .meet-list{width:160px}
+  .detail-panel{width:100%;right:0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══ TOPNAV ══ -->
+<nav class="topnav">
+  <div class="brand" onclick="switchTab('workplan')">SME Workplan</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('workplan')">Workplan</button>
+    <button class="nav-tab" onclick="switchTab('meeting')">Meetings</button>
+    <button class="nav-tab" onclick="switchTab('import')">Import MoM</button>
+    <button class="nav-tab" onclick="switchTab('settings')">Settings</button>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-secondary btn-sm" onclick="openShare()">Share</button>
+    <button class="btn btn-primary btn-sm" onclick="openAddTask(null)">+ Task</button>
+  </div>
+</nav>
+
+<!-- ══ CONTENT ══ -->
+<div class="content-area">
+
+<!-- ═══ WORKPLAN TAB ═══ -->
+<div class="tab-panel active" id="tab-workplan">
+  <div class="gantt-toolbar">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input class="form-input" id="q-search" type="text" placeholder="Tìm action, PIC, source…" oninput="filterGantt()">
+    </div>
+    <select class="filter-sel" id="q-pic" onchange="filterGantt()"><option value="">All PIC</option></select>
+    <select class="filter-sel" id="q-product" onchange="filterGantt()"><option value="">All Product</option></select>
+    <div class="chip-group" id="sf-row"></div>
+    <span class="row-count" id="row-count"></span>
+  </div>
+  <div class="gantt-wrap"><table class="gantt-table" id="gantt-table"></table></div>
+</div>
+
+<!-- ═══ MEETINGS TAB ═══ -->
+<div class="tab-panel" id="tab-meeting">
+  <div class="meetings-layout">
+    <div class="meet-list" id="meet-list">
+      <button class="btn btn-primary btn-sm" style="width:100%;margin-bottom:8px" onclick="newMeeting()">+ New Meeting</button>
+      <div id="meet-items"></div>
+    </div>
+    <div id="meet-detail-wrap" class="meet-empty">
+      <span>Chọn hoặc tạo cuộc họp mới</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ IMPORT TAB ═══ -->
+<div class="tab-panel" id="tab-import">
+  <div class="scroll-y">
+  <div class="import-wrap">
+    <h4 class="section-title">Import MoM — Extract Actions</h4>
+    <p class="text-sm text-muted mb-2">Paste biên bản hoặc upload file (.txt .md .eml .pdf .docx). AI sẽ trích xuất action items để bạn review trước khi thêm vào workplan.</p>
+    <div id="email-banner" style="display:none" class="info-banner mb-2"></div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end">
+      <div>
+        <label class="form-label">Source / Nhóm cho các action này</label>
+        <input class="form-input" id="imp-source" placeholder="e.g. PS SME_27 Nov / subject email…">
+      </div>
+      <div>
+        <input type="file" id="file-up" accept=".txt,.md,.eml,.pdf,.docx" onchange="handleFileUp(event)" style="display:none">
+        <button class="btn btn-secondary" onclick="document.getElementById('file-up').click()" id="file-btn">Upload file</button>
+      </div>
+    </div>
+    <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-up').click()" ondrop="handleDrop(event)" ondragover="e=>{e.preventDefault();document.getElementById('drop-zone').classList.add('drag-over')}" ondragleave="document.getElementById('drop-zone').classList.remove('drag-over')">
+      <div style="font-size:28px;margin-bottom:6px">+</div>
+      <div class="font-semi text-sm">Drop file hoặc click để upload</div>
+      <div class="text-xs text-muted mt-1">.txt · .md · .eml · .pdf · .docx</div>
+    </div>
+    <div style="text-align:center;margin:10px 0;font-size:11px;color:var(--fg-3)">— hoặc paste text —</div>
+    <textarea id="import-ta" class="form-input" style="min-height:160px;width:100%" placeholder="Paste nội dung MoM ở đây…"></textarea>
+    <div class="flex gap-2 mt-2">
+      <button class="btn btn-primary" onclick="extractImport()" id="extract-btn">Trích xuất với AI</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('import-ta').value='';document.getElementById('email-banner').style.display='none';_importSource=null">Clear</button>
+    </div>
+    <div id="import-results" style="display:none;margin-top:18px">
+      <div class="divider"></div>
+      <div id="update-section" style="display:none;margin-bottom:16px">
+        <h4 class="section-title" style="color:var(--purple)">Cập nhật tiến độ — Match với action có sẵn</h4>
+        <p class="text-sm text-muted mb-2">Phát hiện email reply — chọn để ghi vào week note tuần này:</p>
+        <div id="update-action-list" class="action-list"></div>
+        <div class="flex gap-2 mt-3 mb-3">
+          <button class="btn btn-purple" onclick="confirmUpdates()">Lưu Week Notes</button>
+        </div>
+        <div class="divider"></div>
+        <h4 class="section-title">New Actions từ email này</h4>
+      </div>
+      <div id="import-action-list" class="action-list"></div>
+      <div class="flex gap-2 mt-3">
+        <button class="btn btn-primary" onclick="confirmImport()">Thêm vào Workplan</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('import-results').style.display='none'">Hủy</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ═══ SETTINGS TAB ═══ -->
+<div class="tab-panel" id="tab-settings">
+  <div class="scroll-y">
+  <div class="settings-wrap">
+    <h4 class="section-title">Settings</h4>
+
+    <div class="settings-section">
+      <div class="settings-label">AI Provider</div>
+      <div class="flex gap-2 mb-2">
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="radio" name="ai-provider" value="kimi" checked onchange="onProviderChange()"> Kimi (Moonshot AI)
+        </label>
+        <label style="font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="radio" name="ai-provider" value="openai" onchange="onProviderChange()"> OpenAI
+        </label>
+      </div>
+      <p class="text-sm text-muted mb-2" id="ai-key-desc">Key Kimi lưu trên máy bạn. Lấy key tại <a href="https://platform.moonshot.cn" target="_blank" style="color:var(--accent)">platform.moonshot.cn</a></p>
+      <div class="flex gap-2">
+        <input class="form-input" id="ai-key" type="password" placeholder="sk-…" style="flex:1">
+        <button class="btn btn-primary" onclick="saveAiKey()">Lưu</button>
+      </div>
+      <div id="ai-key-status" class="mt-1 text-xs text-muted"></div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-label">AI Model</div>
+      <select class="form-select" id="ai-model" style="max-width:280px">
+        <option value="moonshot-v1-8k">moonshot-v1-8k (nhanh, rẻ)</option>
+        <option value="moonshot-v1-32k">moonshot-v1-32k (context dài)</option>
+        <option value="moonshot-v1-128k">moonshot-v1-128k (rất dài)</option>
+      </select>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-label">Dữ liệu</div>
+      <div class="flex gap-2">
+        <button class="btn btn-secondary btn-sm" onclick="exportData()">Export JSON</button>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('import-json-f').click()">Import JSON</button>
+        <input type="file" id="import-json-f" accept=".json" style="display:none" onchange="importData(event)">
+        <button class="btn btn-secondary btn-sm" style="color:#dc2626" onclick="clearData()">Xóa tất cả</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+</div><!-- /content-area -->
+</div><!-- /app -->
+
+<!-- ══ TOAST ══ -->
+<div id="toast-container"></div>
+
+<!-- ══ NOTE EDITOR (floating) ══ -->
+<div class="note-editor-wrap" id="note-editor" style="display:none">
+  <div class="note-toolbar">
+    <button class="btn btn-xs" id="ne-bold" onclick="toggleNoteBold()">B</button>
+    <button class="btn btn-xs" id="ne-red" onclick="toggleNoteRed()">Red</button>
+    <span class="ml-auto text-xs text-muted" id="ne-hint">week note</span>
+  </div>
+  <textarea id="ne-ta" rows="3" placeholder="Ghi note cho tuần này…"></textarea>
+  <div class="flex gap-2 mt-1">
+    <button class="btn btn-primary btn-xs" onclick="saveNote()">Lưu</button>
+    <button class="btn btn-secondary btn-xs" onclick="closeNote()">Hủy</button>
+    <button class="btn btn-xs" style="color:#dc2626;margin-left:auto" onclick="clearNote()">Xóa</button>
+  </div>
+</div>
+
+<!-- ══ DETAIL PANEL ══ -->
+<div class="detail-panel" id="detail-panel">
+  <div class="detail-header">
+    <span class="font-semi" style="flex:1" id="dp-code"></span>
+    <button class="btn btn-secondary btn-xs" onclick="document.getElementById('dp-edit-btn').click()">Sửa</button>
+    <button class="btn-icon" onclick="closeDetail()">✕</button>
+  </div>
+  <div class="detail-body" id="dp-body"></div>
+</div>
+
+<!-- ══ MODALS ══ -->
+
+<!-- Add/Edit Task -->
+<div class="modal-bd" id="modal-task">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="task-modal-title">Thêm Action</span>
+      <button class="btn-icon" onclick="closeModal('modal-task')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="task-id">
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Section</label>
+          <select class="form-select" id="task-section"></select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Source</label>
+          <input class="form-input" id="task-source" placeholder="e.g. PS SME">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Code</label>
+          <input class="form-input" id="task-code" placeholder="A1">
+        </div>
+        <div class="form-row">
+          <label class="form-label">PIC</label>
+          <input class="form-input" id="task-pic" placeholder="Nguyen Van A">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Action (EN)</label>
+        <textarea class="form-input" id="task-action" rows="2" placeholder="Action in English…"></textarea>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Action (VI)</label>
+        <textarea class="form-input" id="task-action-vi" rows="2" placeholder="Mô tả tiếng Việt…"></textarea>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Detail / Link</label>
+        <input class="form-input" id="task-detail" placeholder="Chi tiết hoặc URL">
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Start date</label>
+          <input class="form-input" id="task-start" type="date">
+        </div>
+        <div class="form-row">
+          <label class="form-label">End date</label>
+          <input class="form-input" id="task-end" type="date">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-row">
+          <label class="form-label">Product</label>
+          <input class="form-input" id="task-product" placeholder="e.g. SME Loan">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Status</label>
+          <select class="form-select" id="task-status">
+            <option>Not started</option><option>In progress</option><option>Pending</option>
+            <option>Done</option><option>Delayed</option><option>Closed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-task')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveTask()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<!-- New Meeting -->
+<div class="modal-bd" id="modal-meeting">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <span class="modal-title">Tạo cuộc họp mới</span>
+      <button class="btn-icon" onclick="closeModal('modal-meeting')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Tiêu đề</label>
+        <input class="form-input" id="nm-title" placeholder="e.g. Weekly SME Review">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Ngày</label>
+        <input class="form-input" id="nm-date" type="date">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Loại</label>
+        <select class="form-select" id="nm-type">
+          <option value="weekly">Weekly review</option>
+          <option value="project">Project meeting</option>
+          <option value="1on1">1-on-1</option>
+          <option value="other">Khác</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-meeting')">Hủy</button>
+      <button class="btn btn-primary" onclick="createMeeting()">Tạo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share -->
+<div class="modal-bd" id="modal-share">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <span class="modal-title">Share Workplan</span>
+      <button class="btn-icon" onclick="closeModal('modal-share')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="text-sm text-muted mb-2">Link này cho phép xem workplan (read-only), không cần đăng nhập.</p>
+      <div class="flex gap-2">
+        <input class="form-input" id="share-url-inp" readonly style="font-size:11.5px;flex:1">
+        <button class="btn btn-secondary" onclick="copyShareUrl()">Copy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Section -->
+<div class="modal-bd" id="modal-section">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <span class="modal-title" id="sec-modal-title">Thêm Section</span>
+      <button class="btn-icon" onclick="closeModal('modal-section')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="sec-edit-id">
+      <div class="form-row">
+        <label class="form-label">Tên Section</label>
+        <input class="form-input" id="sec-name" placeholder="e.g. Q1 Initiatives">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-section')">Hủy</button>
+      <button class="btn btn-primary" onclick="saveSection()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// DATA / DB
+// ══════════════════════════════════════════════════════════
+const STATUSES=['Not started','In progress','Pending','Done','Delayed','Closed'];
+const STATUS_BADGE={
+  'Not started':'badge-ns','In progress':'badge-ip','Pending':'badge-pd',
+  'Done':'badge-dn','Delayed':'badge-dl','Closed':'badge-cl'
+};
+const STATUS_BAR={'In progress':'bar-ip','Done':'bar-dn','Delayed':'bar-dl','Closed':'bar-cl'};
+
+function defaultDB(){
+  const today=new Date();
+  const y=today.getFullYear(),m=today.getMonth();
+  const pad=n=>String(n).padStart(2,'0');
+  const d=(dy,dm,dd)=>`${y+Math.floor((m+dm)/12)}-${pad(((m+dm)%12)+1)}-${pad(dd||1)}`;
+  const mon=(dt)=>{const x=new Date(dt);x.setDate(x.getDate()-((x.getDay()+6)%7));return fmtD(x);};
+  return {
+    version:3,tCnt:33,mCnt:1,sCnt:3,
+    sections:[
+      {id:'s1',name:'SME Acquisition & Onboarding'},
+      {id:'s2',name:'Credit & Risk Management'},
+      {id:'s3',name:'Digital & Product'}
+    ],
+    tasks:[
+      {id:'t1',section:'s1',source:'PS SME_Nov',code:'A01',action:'Develop SME onboarding digital journey — reduce turnaround to 3 days',actionVi:'Phát triển hành trình onboarding SME số — rút ngắn TAT xuống 3 ngày',detail:null,pic:'Nguyen TA',product:'SME Account',start:d(0,-2,1),end:d(0,0,31),status:'In progress',notes:{}},
+      {id:'t2',section:'s1',source:'PS SME_Nov',code:'A02',action:'Launch SME referral program — Q4 target 200 new clients',actionVi:'Ra mắt chương trình giới thiệu SME — mục tiêu 200 khách mới Q4',detail:null,pic:'Tran HM',product:'SME Account',start:d(0,-1,15),end:d(0,1,15),status:'In progress',notes:{}},
+      {id:'t3',section:'s1',source:'Weekly_Dec1',code:'A03',action:'Coordinate with branches to push SME CASA opening targets',actionVi:'Phối hợp chi nhánh thúc đẩy chỉ tiêu mở CASA SME',detail:null,pic:'Le VH',product:'SME CASA',start:d(0,0,1),end:d(0,0,31),status:'Not started',notes:{}},
+      {id:'t4',section:'s2',source:'PS SME_Nov',code:'B01',action:'Review credit policy for SME loan under 500M VND — fast-track approval',actionVi:'Rà soát chính sách tín dụng SME dưới 500M — phê duyệt nhanh',detail:'Target: 48h TAT',pic:'Pham QD',product:'SME Loan',start:d(0,-3,1),end:d(0,0,15),status:'Pending',notes:{}},
+      {id:'t5',section:'s2',source:'Risk Meeting',code:'B02',action:'Update SME credit scoring model with new fintech data sources',actionVi:'Cập nhật mô hình chấm điểm tín dụng SME với nguồn dữ liệu fintech mới',detail:null,pic:'Hoang NT',product:'SME Loan',start:d(0,-1,1),end:d(0,2,28),status:'In progress',notes:{}},
+      {id:'t6',section:'s2',source:'Risk Meeting',code:'B03',action:'Implement early warning system for SME NPL monitoring',actionVi:'Triển khai hệ thống cảnh báo sớm theo dõi nợ xấu SME',detail:null,pic:'Pham QD',product:'SME Loan',start:d(0,0,15),end:d(0,3,30),status:'Not started',notes:{}},
+      {id:'t7',section:'s3',source:'Digital Meeting',code:'C01',action:'Launch SME mobile banking feature — bulk payment & payroll',actionVi:'Ra mắt tính năng ngân hàng di động SME — thanh toán hàng loạt & lương',detail:'Mobile app v3.2',pic:'Nguyen TA',product:'Mobile Banking',start:d(0,-2,1),end:d(0,1,31),status:'In progress',notes:{}},
+      {id:'t8',section:'s3',source:'Digital Meeting',code:'C02',action:'API integration with accounting software (MISA, Fast)',actionVi:'Tích hợp API với phần mềm kế toán (MISA, Fast)',detail:null,pic:'Le VH',product:'Digital Banking',start:d(0,0,1),end:d(0,2,28),status:'Not started',notes:{}},
+      {id:'t9',section:'s3',source:'Weekly_Dec1',code:'C03',action:'Pilot AI-powered cash flow forecasting for SME clients',actionVi:'Thí điểm dự báo dòng tiền bằng AI cho khách hàng SME',detail:'Partner: FPT AI',pic:'Tran HM',product:'SME Analytics',start:d(0,1,1),end:d(0,4,30),status:'Not started',notes:{}}
+    ],
+    meetings:[],
+    _shareToken:null
+  };
+}
+
+let DB;
+function loadDB(){
+  try{const s=localStorage.getItem('smewp_db');if(s){DB=JSON.parse(s);if(!DB.version||DB.version<3)DB=defaultDB();}}catch(e){}
+  if(!DB)DB=defaultDB();
+}
+function saveDB(){try{localStorage.setItem('smewp_db',JSON.stringify(DB));}catch(e){}}
+loadDB();
+
+// AI Settings
+function getAiKey(){return localStorage.getItem('smewp_ai_key')||'';}
+function getAiModel(){return localStorage.getItem('smewp_ai_model')||'moonshot-v1-8k';}
+function getAiProvider(){return localStorage.getItem('smewp_ai_provider')||'kimi';}
+function getAiBaseUrl(){return getAiProvider()==='kimi'?'https://api.moonshot.cn/v1':'https://api.openai.com/v1';}
+function saveAiKey(){
+  const k=document.getElementById('ai-key').value.trim();
+  if(!k){toast('Nhập API key');return;}
+  localStorage.setItem('smewp_ai_key',k);
+  document.getElementById('ai-key-status').textContent='Đã lưu';
+  toast('API key đã lưu');
+}
+function onProviderChange(){
+  const prov=document.querySelector('input[name="ai-provider"]:checked')?.value||'kimi';
+  localStorage.setItem('smewp_ai_provider',prov);
+  const desc=document.getElementById('ai-key-desc');
+  const modelSel=document.getElementById('ai-model');
+  if(prov==='kimi'){
+    desc.innerHTML='Key Kimi lưu trên máy bạn. Lấy key tại <a href="https://platform.moonshot.cn" target="_blank" style="color:var(--accent)">platform.moonshot.cn</a>';
+    modelSel.innerHTML='<option value="moonshot-v1-8k">moonshot-v1-8k (nhanh, rẻ)</option><option value="moonshot-v1-32k">moonshot-v1-32k (context dài)</option><option value="moonshot-v1-128k">moonshot-v1-128k (rất dài)</option>';
+  }else{
+    desc.innerHTML='Key OpenAI lưu trên máy bạn, chỉ gửi đến api.openai.com.';
+    modelSel.innerHTML='<option value="gpt-4o-mini">gpt-4o-mini (nhanh, rẻ)</option><option value="gpt-4o">gpt-4o (thông minh)</option><option value="gpt-4-turbo">gpt-4-turbo</option>';
+  }
+  modelSel.value=getAiModel();
+}
+
+// ══════════════════════════════════════════════════════════
+// WEEK UTILS
+// ══════════════════════════════════════════════════════════
+const MONTHS_VI=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtD(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const dow=(x.getDay()+6)%7;x.setDate(x.getDate()-dow);return x;}
+function buildWeeks(minD,maxD){
+  let start=mondayOf(new Date(minD));const end=new Date(maxD);const cols=[];
+  while(start<=end&&cols.length<60){
+    const sun=new Date(start);sun.setDate(sun.getDate()+6);
+    cols.push({key:fmtD(start),label:`W${start.getDate()}-${sun.getDate()}`,monthKey:fmtD(start).slice(0,7),monthLabel:MONTHS_VI[start.getMonth()]});
+    start=new Date(start);start.setDate(start.getDate()+7);
+  }
+  return cols;
+}
+function currentWeekKey(){return fmtD(mondayOf(new Date()));}
+function isValidDate(s){return!!s&&/^\d{4}-\d{2}-\d{2}$/.test(s);}
+function isOverdue(end,status){if(!isValidDate(end)||['Done','Closed'].includes(status))return false;return end<fmtD(new Date());}
+function isWeekInRange(wk,start,end){
+  if(!isValidDate(start)||!isValidDate(end))return false;
+  const we=new Date(wk);we.setDate(we.getDate()+6);const weS=fmtD(we);
+  return wk<=end&&weS>=start;
+}
+
+let _weeks=[];
+function computeWeeks(){
+  const dates=[];
+  DB.tasks.forEach(t=>{
+    if(isValidDate(t.start))dates.push(t.start);
+    if(isValidDate(t.end))dates.push(t.end);
+    Object.keys(t.notes||{}).forEach(k=>{if(isValidDate(k))dates.push(k);});
+  });
+  const today=currentWeekKey();dates.push(today);
+  if(!dates.length)return;
+  let min=dates.reduce((a,b)=>a<b?a:b);
+  let max=dates.reduce((a,b)=>a>b?a:b);
+  const minExtend=new Date(min);minExtend.setDate(minExtend.getDate()+7*11);
+  const minEnd=fmtD(minExtend);if(max<minEnd)max=minEnd;
+  _weeks=buildWeeks(min,max);
+}
+
+// ══════════════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════════════
+function toast(msg,dur=2500){
+  const c=document.getElementById('toast-container');
+  const el=document.createElement('div');el.className='toast';el.textContent=msg;c.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),300);},dur);
+}
+
+// ══════════════════════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════════════════════
+function switchTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(b=>{if(b.onclick&&b.onclick.toString().includes("'"+name+"'"))b.classList.add('active');});
+  if(name==='settings')initSettings();
+}
+
+// ══════════════════════════════════════════════════════════
+// MODAL HELPERS
+// ══════════════════════════════════════════════════════════
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+// ══════════════════════════════════════════════════════════
+// GANTT
+// ══════════════════════════════════════════════════════════
+let _filter={q:'',pic:'',product:'',status:null};
+let _noteCtx={taskId:null,weekKey:null};
+
+function statusBadge(s){return`<span class="badge ${STATUS_BADGE[s]||'badge-ns'}">${s}</span>`;}
+function barCls(s){return STATUS_BAR[s]||'';}
+
+function renderGantt(){
+  computeWeeks();
+  const curWk=currentWeekKey();
+  const tbl=document.getElementById('gantt-table');
+
+  // group tasks by section
+  const sectionMap={};
+  DB.sections.forEach(s=>{sectionMap[s.id]=[];});
+  DB.tasks.forEach(t=>{if(sectionMap[t.section])sectionMap[t.section].push(t);});
+
+  // apply filter
+  const q=_filter.q.toLowerCase();
+  const filtered=DB.tasks.filter(t=>{
+    if(_filter.status&&t.status!==_filter.status)return false;
+    if(_filter.pic&&t.pic!==_filter.pic)return false;
+    if(_filter.product&&t.product!==_filter.product)return false;
+    if(!q)return true;
+    return[t.action,t.actionVi,t.code,t.pic,t.source,t.product,t.detail].filter(Boolean).some(x=>x.toLowerCase().includes(q));
+  });
+
+  // Build month groups
+  const monthGroups={};
+  _weeks.forEach(w=>{if(!monthGroups[w.monthKey])monthGroups[w.monthKey]={label:w.monthLabel,weeks:[]};monthGroups[w.monthKey].weeks.push(w);});
+
+  let html='<thead>';
+  // month row
+  html+='<tr><th class="gh col-src" rowspan="2">Source</th><th class="gh col-code" rowspan="2">Code</th><th class="gh col-action" rowspan="2">Action</th><th class="gh col-pic" rowspan="2">PIC</th><th class="gh col-status" rowspan="2">Status</th>';
+  Object.values(monthGroups).forEach(mg=>{html+=`<th class="gh month-header" colspan="${mg.weeks.length}">${mg.label}</th>`;});
+  html+='</tr><tr>';
+  _weeks.forEach(w=>{
+    const isCur=w.key===curWk;
+    html+=`<th class="gh col-week ${isCur?'week-current-h':''}">${w.label}</th>`;
+  });
+  html+='</tr></thead><tbody>';
+
+  DB.sections.forEach(sec=>{
+    const secTasks=sectionMap[sec.id]?.filter(t=>filtered.includes(t))||[];
+    if(secTasks.length===0&&q)return;
+    html+=`<tr class="section-row"><td colspan="${5+_weeks.length}" style="position:sticky;left:0">
+      <span style="margin-right:10px">${sec.name}</span>
+      <button class="btn-icon btn-xs" onclick="openAddTask('${sec.id}')" title="Add task to section" style="vertical-align:middle">+</button>
+      <button class="btn-icon btn-xs" onclick="editSection('${sec.id}')" title="Rename">✎</button>
+    </td></tr>`;
+    secTasks.forEach(t=>{
+      const overdue=isOverdue(t.end,t.status);
+      html+=`<tr class="${overdue?'overdue-row':''}" id="tr-${t.id}">
+        <td class="gc col-src" style="font-size:11px;color:var(--fg-3)">${esc(t.source||'')}</td>
+        <td class="gc col-code" style="font-size:11px;font-weight:600;color:var(--fg-3)">${esc(t.code||'')}</td>
+        <td class="gc col-action" style="cursor:pointer" onclick="openDetail('${t.id}')">
+          <div class="action-en">${esc(t.action)}</div>
+          ${t.actionVi?`<div class="action-vi">${esc(t.actionVi)}</div>`:''}
+        </td>
+        <td class="gc col-pic" style="font-size:12px">${esc(t.pic||'')}</td>
+        <td class="gc col-status">
+          <select class="status-sel ${STATUS_BADGE[t.status]||''}" onchange="updateStatus('${t.id}',this.value)">
+            ${STATUSES.map(s=>`<option ${s===t.status?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </td>`;
+      _weeks.forEach((w,wi)=>{
+        const isCur=w.key===curWk;
+        const inRange=isWeekInRange(w.key,t.start,t.end);
+        const note=t.notes&&t.notes[wi];
+        const bar=inRange?barCls(t.status):'';
+        html+=`<td class="gc col-week note-cell ${bar} ${isCur?'week-current':''} ${note?.color==='red'?'red':''} ${note?.bold?'bold':''}"
+          onclick="openNote('${t.id}',${wi},event)">${note?esc(note.text||note):'${inRange?'·':''}'}</td>`;
+      });
+      html+='</tr>';
+    });
+  });
+  html+='</tbody>';
+  tbl.innerHTML=html;
+  updateFilterUI();
+  document.getElementById('row-count').textContent=`${filtered.length} / ${DB.tasks.length} actions`;
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function updateStatus(id,status){
+  const t=DB.tasks.find(x=>x.id===id);if(t){t.status=status;saveDB();renderGantt();}
+}
+
+function filterGantt(){
+  _filter.q=document.getElementById('q-search').value;
+  _filter.pic=document.getElementById('q-pic').value;
+  _filter.product=document.getElementById('q-product').value;
+  renderGantt();
+}
+
+function updateFilterUI(){
+  const pics=[...new Set(DB.tasks.map(t=>t.pic).filter(Boolean))].sort();
+  const prods=[...new Set(DB.tasks.map(t=>t.product).filter(Boolean))].sort();
+  const selPic=document.getElementById('q-pic');
+  const curPic=selPic.value;
+  selPic.innerHTML='<option value="">All PIC</option>'+pics.map(p=>`<option ${p===curPic?'selected':''}>${p}</option>`).join('');
+  const selProd=document.getElementById('q-product');
+  const curProd=selProd.value;
+  selProd.innerHTML='<option value="">All Product</option>'+prods.map(p=>`<option ${p===curProd?'selected':''}>${p}</option>`).join('');
+  const sfRow=document.getElementById('sf-row');
+  sfRow.innerHTML=['<button class="status-pill '+(null===_filter.status?'active':'')+'" onclick="setStatusFilter(null)">All</button>',
+    ...STATUSES.map(s=>`<button class="status-pill ${''+s===_filter.status?'active':''}" onclick="setStatusFilter('${s}')">${s}</button>`)
+  ].join('');
+}
+function setStatusFilter(s){_filter.status=s;renderGantt();}
+
+// ══════════════════════════════════════════════════════════
+// NOTE EDITOR
+// ══════════════════════════════════════════════════════════
+let _noteColor='black',_noteBold=false;
+function openNote(taskId,weekIdx,e){
+  e.stopPropagation();
+  const t=DB.tasks.find(x=>x.id===taskId);if(!t)return;
+  _noteCtx={taskId,weekIdx};
+  const note=t.notes&&t.notes[weekIdx];
+  const nv=note?(note.text||note):'';
+  _noteColor=note?.color||'black';
+  _noteBold=note?.bold||false;
+  const ta=document.getElementById('ne-ta');ta.value=nv;
+  document.getElementById('ne-hint').textContent=_weeks[weekIdx]?.label||'';
+  updateNoteToolbar();
+  const wrap=document.getElementById('note-editor');
+  wrap.style.display='block';
+  const rect=e.target.getBoundingClientRect();
+  wrap.style.top=Math.min(rect.bottom+4,window.innerHeight-180)+'px';
+  wrap.style.left=Math.min(rect.left,window.innerWidth-300)+'px';
+  ta.focus();
+}
+function updateNoteToolbar(){
+  document.getElementById('ne-bold').style.fontWeight=_noteBold?'800':'400';
+  document.getElementById('ne-red').style.color=_noteColor==='red'?'#dc2626':'inherit';
+}
+function toggleNoteBold(){_noteBold=!_noteBold;updateNoteToolbar();}
+function toggleNoteRed(){_noteColor=_noteColor==='red'?'black':'red';updateNoteToolbar();}
+function saveNote(){
+  const t=DB.tasks.find(x=>x.id===_noteCtx.taskId);if(!t)return;
+  if(!t.notes)t.notes={};
+  const val=document.getElementById('ne-ta').value.trim();
+  if(val)t.notes[_noteCtx.weekIdx]={text:val,color:_noteColor,bold:_noteBold};
+  else delete t.notes[_noteCtx.weekIdx];
+  saveDB();closeNote();renderGantt();
+}
+function clearNote(){
+  const t=DB.tasks.find(x=>x.id===_noteCtx.taskId);if(t&&t.notes)delete t.notes[_noteCtx.weekIdx];
+  saveDB();closeNote();renderGantt();
+}
+function closeNote(){document.getElementById('note-editor').style.display='none';}
+document.addEventListener('click',e=>{const ne=document.getElementById('note-editor');if(ne.style.display!=='none'&&!ne.contains(e.target))closeNote();});
+
+// ══════════════════════════════════════════════════════════
+// TASK MODAL
+// ══════════════════════════════════════════════════════════
+function openAddTask(sectionId){
+  document.getElementById('task-id').value='';
+  document.getElementById('task-modal-title').textContent='Thêm Action';
+  document.getElementById('task-action').value='';
+  document.getElementById('task-action-vi').value='';
+  document.getElementById('task-code').value='';
+  document.getElementById('task-source').value='';
+  document.getElementById('task-pic').value='';
+  document.getElementById('task-detail').value='';
+  document.getElementById('task-product').value='';
+  document.getElementById('task-start').value='';
+  document.getElementById('task-end').value='';
+  document.getElementById('task-status').value='Not started';
+  populateSectionSelect(sectionId);
+  openModal('modal-task');
+}
+function openEditTask(id){
+  const t=DB.tasks.find(x=>x.id===id);if(!t)return;
+  document.getElementById('task-id').value=id;
+  document.getElementById('task-modal-title').textContent='Sửa Action';
+  document.getElementById('task-action').value=t.action||'';
+  document.getElementById('task-action-vi').value=t.actionVi||'';
+  document.getElementById('task-code').value=t.code||'';
+  document.getElementById('task-source').value=t.source||'';
+  document.getElementById('task-pic').value=t.pic||'';
+  document.getElementById('task-detail').value=t.detail||'';
+  document.getElementById('task-product').value=t.product||'';
+  document.getElementById('task-start').value=t.start||'';
+  document.getElementById('task-end').value=t.end||'';
+  document.getElementById('task-status').value=t.status||'Not started';
+  populateSectionSelect(t.section);
+  openModal('modal-task');
+}
+function populateSectionSelect(selected){
+  const sel=document.getElementById('task-section');
+  sel.innerHTML=DB.sections.map(s=>`<option value="${s.id}" ${s.id===selected?'selected':''}>${esc(s.name)}</option>`).join('');
+}
+function saveTask(){
+  const id=document.getElementById('task-id').value;
+  const action=document.getElementById('task-action').value.trim();
+  if(!action){toast('Nhập Action');return;}
+  const payload={
+    section:document.getElementById('task-section').value,
+    source:document.getElementById('task-source').value.trim(),
+    code:document.getElementById('task-code').value.trim(),
+    action,
+    actionVi:document.getElementById('task-action-vi').value.trim()||null,
+    detail:document.getElementById('task-detail').value.trim()||null,
+    pic:document.getElementById('task-pic').value.trim()||null,
+    product:document.getElementById('task-product').value.trim()||null,
+    start:document.getElementById('task-start').value||null,
+    end:document.getElementById('task-end').value||null,
+    status:document.getElementById('task-status').value,
+  };
+  if(id){Object.assign(DB.tasks.find(t=>t.id===id),payload);}
+  else{DB.tasks.push({id:'t'+DB.tCnt++,notes:{},...payload});}
+  saveDB();closeModal('modal-task');renderGantt();toast('Đã lưu action');
+}
+
+// ══════════════════════════════════════════════════════════
+// DETAIL PANEL
+// ══════════════════════════════════════════════════════════
+function openDetail(id){
+  const t=DB.tasks.find(x=>x.id===id);if(!t)return;
+  document.getElementById('dp-code').textContent=t.code||t.action.slice(0,30);
+  const fields=[
+    ['Action (EN)',t.action],['Action (VI)',t.actionVi],['Source',t.source],
+    ['PIC',t.pic],['Product',t.product],['Status',t.status],
+    ['Start',t.start],['End',t.end],['Detail',t.detail],
+  ];
+  document.getElementById('dp-body').innerHTML=fields.filter(f=>f[1]).map(f=>`
+    <div class="detail-field">
+      <div class="detail-field-label">${f[0]}</div>
+      <div class="detail-field-val">${esc(f[1])}</div>
+    </div>`).join('')+
+    `<div class="flex gap-2 mt-3">
+      <button class="btn btn-secondary btn-sm" id="dp-edit-btn" onclick="openEditTask('${id}');closeDetail()">Sửa</button>
+      <button class="btn btn-sm" style="color:#dc2626" onclick="deleteTask('${id}')">Xóa</button>
+    </div>`;
+  document.getElementById('detail-panel').classList.add('open');
+}
+function closeDetail(){document.getElementById('detail-panel').classList.remove('open');}
+function deleteTask(id){
+  if(!confirm('Xóa action này?'))return;
+  DB.tasks=DB.tasks.filter(t=>t.id!==id);
+  saveDB();closeDetail();renderGantt();toast('Đã xóa');
+}
+
+// ══════════════════════════════════════════════════════════
+// SECTION
+// ══════════════════════════════════════════════════════════
+function editSection(id){
+  const s=DB.sections.find(x=>x.id===id);if(!s)return;
+  document.getElementById('sec-modal-title').textContent='Sửa Section';
+  document.getElementById('sec-edit-id').value=id;
+  document.getElementById('sec-name').value=s.name;
+  openModal('modal-section');
+}
+function saveSection(){
+  const id=document.getElementById('sec-edit-id').value;
+  const name=document.getElementById('sec-name').value.trim();
+  if(!name){toast('Nhập tên section');return;}
+  if(id){DB.sections.find(s=>s.id===id).name=name;}
+  else{DB.sections.push({id:'s'+DB.sCnt++,name});}
+  saveDB();closeModal('modal-section');renderGantt();
+}
+function addSection(){
+  document.getElementById('sec-modal-title').textContent='Thêm Section';
+  document.getElementById('sec-edit-id').value='';
+  document.getElementById('sec-name').value='';
+  openModal('modal-section');
+}
+
+// ══════════════════════════════════════════════════════════
+// SHARE
+// ══════════════════════════════════════════════════════════
+function openShare(){
+  if(!DB._shareToken)DB._shareToken=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  saveDB();
+  const url=location.origin+location.pathname+'#share='+DB._shareToken;
+  document.getElementById('share-url-inp').value=url;
+  openModal('modal-share');
+}
+function copyShareUrl(){
+  const v=document.getElementById('share-url-inp').value;
+  navigator.clipboard?.writeText(v).catch(()=>{});
+  toast('Link đã copy!');
+}
+
+// ══════════════════════════════════════════════════════════
+// MEETINGS
+// ══════════════════════════════════════════════════════════
+let _activeMId=null;
+
+function renderMeetList(){
+  const c=document.getElementById('meet-items');
+  if(!DB.meetings.length){c.innerHTML='<p class="text-xs text-muted" style="padding:8px">Chưa có cuộc họp</p>';return;}
+  c.innerHTML=DB.meetings.map(m=>`
+    <div class="meet-item ${m.id===_activeMId?'active':''}" onclick="selectMeet('${m.id}')">
+      <div class="meet-item-title">${esc(m.title)}</div>
+      <div class="meet-item-meta">${m.date||''} · ${m.type||''}</div>
+    </div>`).join('');
+}
+
+function selectMeet(id){_activeMId=id;renderMeetList();renderMeetDetail();}
+
+function renderMeetDetail(){
+  const wrap=document.getElementById('meet-detail-wrap');
+  if(!_activeMId){wrap.className='meet-empty';wrap.innerHTML='<span>Chọn hoặc tạo cuộc họp mới</span>';return;}
+  const m=DB.meetings.find(x=>x.id===_activeMId);if(!m){return;}
+  wrap.className='scroll-y';
+  const isSpeechOk=typeof webkitSpeechRecognition!=='undefined'||typeof SpeechRecognition!=='undefined';
+  wrap.innerHTML=`
+    <div style="padding:20px">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <h3 style="font-size:15px;font-weight:700">${esc(m.title)}</h3>
+          <div class="text-xs text-muted">${m.date} · ${m.type}</div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary btn-sm" onclick="copyMoM('${m.id}')">Copy MoM</button>
+          <button class="btn btn-secondary btn-sm" onclick="shareMeet('${m.id}')">Share</button>
+          <button class="btn btn-sm" style="color:#dc2626" onclick="deleteMeet('${m.id}')">Xóa</button>
+        </div>
+      </div>
+
+      <!-- Recording -->
+      <div style="background:var(--surface-2);border-radius:var(--radius);padding:14px;margin-bottom:14px">
+        <div class="text-xs font-semi text-muted mb-2">GHI AM CUOC HOP</div>
+        ${!isSpeechOk?'<p class="text-xs text-muted">Trình duyệt không hỗ trợ ghi âm. Dùng Chrome/Edge.</p>':''}
+        <div class="flex gap-3 items-center">
+          <div>
+            <button class="rec-btn idle" id="rec-btn-${m.id}" onclick="toggleRec('${m.id}')" ${!isSpeechOk?'disabled':''}>
+              <span id="rec-icon-${m.id}">●</span>
+            </button>
+            <div class="mic-bar mt-1" id="mic-bar-${m.id}"><div class="mic-fill" id="mic-fill-${m.id}" style="width:0%"></div></div>
+          </div>
+          <div style="flex:1">
+            <div class="text-xs font-semi mb-1">Ngôn ngữ</div>
+            <div class="flex gap-2">
+              <label style="font-size:12px"><input type="radio" name="lang-${m.id}" value="vi-VN" checked> Tiếng Việt</label>
+              <label style="font-size:12px"><input type="radio" name="lang-${m.id}" value="en-US"> English</label>
+            </div>
+            <div id="rec-status-${m.id}" class="text-xs text-muted mt-1"></div>
+          </div>
+        </div>
+        <textarea id="transcript-${m.id}" class="form-input mt-2" style="width:100%;min-height:80px;font-size:12px" placeholder="Gõ hoặc ghi âm nội dung họp…">${esc(m.transcript||'')}</textarea>
+        <div class="flex gap-2 mt-2">
+          <button class="btn btn-primary btn-sm" onclick="generateMoM('${m.id}')" id="mom-btn-${m.id}">Tạo MoM bằng AI</button>
+          <button class="btn btn-secondary btn-sm" onclick="saveMeetTranscript('${m.id}')">Lưu transcript</button>
+        </div>
+      </div>
+
+      <!-- MoM -->
+      ${m.mom?`
+      <div class="mb-3">
+        <div class="text-xs font-semi text-muted mb-1">BIEN BAN MOM</div>
+        <div class="mom-legend">
+          <span class="leg-g">G: Guidance</span><span class="leg-i">I: Information</span>
+          <span class="leg-a">A: Action</span><span class="leg-d">D: Decision</span>
+        </div>
+        <div class="mom-block">${esc(m.mom)}</div>
+      </div>`:''}
+
+      <!-- Actions -->
+      ${m.actions&&m.actions.length?`
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-xs font-semi text-muted">ACTIONS TU CUOC HOP (${m.actions.length})</div>
+          <button class="btn btn-primary btn-sm" onclick="addMeetActionsToWorkplan('${m.id}')">Them vao Workplan</button>
+        </div>
+        <div class="action-list" id="meet-acts-${m.id}">
+          ${m.actions.map((a,i)=>`
+          <div class="action-item">
+            <input type="checkbox" id="ma-${m.id}-${i}" checked>
+            <div class="action-body">
+              <div class="ab-title">${esc(a.action)}</div>
+              ${a.actionVi?`<div style="font-size:11.5px;color:var(--fg-3)">${esc(a.actionVi)}</div>`:''}
+              <div class="ab-meta">PIC: ${a.pic||'TBD'} · Due: ${a.due||'TBD'}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>`:''}
+    </div>`;
+}
+
+// Recording
+let _recMap={};
+function toggleRec(mId){
+  if(_recMap[mId]&&_recMap[mId].active){stopRec(mId);}else{startRec(mId);}
+}
+function startRec(mId){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Browser không hỗ trợ');return;}
+  const lang=document.querySelector(`input[name="lang-${mId}"]:checked`)?.value||'vi-VN';
+  const rec=new SR();rec.lang=lang;rec.continuous=true;rec.interimResults=true;
+  const ta=document.getElementById('transcript-'+mId);
+  const btn=document.getElementById('rec-btn-'+mId);
+  const status=document.getElementById('rec-status-'+mId);
+  let base=ta.value,interim='';
+  rec.onresult=e=>{
+    interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(e.results[i].isFinal)base+=(base?' ':'')+e.results[i][0].transcript;
+      else interim+=e.results[i][0].transcript;
+    }
+    ta.value=base+(interim?' ['+interim+']':'');
+    // mic level simulation
+    const fill=document.getElementById('mic-fill-'+mId);
+    if(fill)fill.style.width=Math.round(30+Math.random()*60)+'%';
+  };
+  rec.onerror=e=>{status.textContent='Lỗi: '+e.error;stopRec(mId);};
+  rec.onend=()=>{if(_recMap[mId]?.active)rec.start();};
+  rec.start();
+  _recMap[mId]={rec,active:true,base:()=>base};
+  btn.className='rec-btn recording';
+  document.getElementById('rec-icon-'+mId).textContent='■';
+  status.textContent='Đang ghi âm…';
+}
+function stopRec(mId){
+  const ctx=_recMap[mId];if(!ctx)return;
+  ctx.active=false;ctx.rec.stop();
+  const btn=document.getElementById('rec-btn-'+mId);
+  if(btn){btn.className='rec-btn idle';document.getElementById('rec-icon-'+mId).textContent='●';}
+  const status=document.getElementById('rec-status-'+mId);
+  if(status)status.textContent='Đã dừng';
+  const fill=document.getElementById('mic-fill-'+mId);
+  if(fill)fill.style.width='0%';
+}
+
+function saveMeetTranscript(mId){
+  const m=DB.meetings.find(x=>x.id===mId);if(!m)return;
+  m.transcript=document.getElementById('transcript-'+mId).value;
+  saveDB();toast('Đã lưu transcript');
+}
+
+async function generateMoM(mId){
+  const m=DB.meetings.find(x=>x.id===mId);if(!m)return;
+  const transcript=document.getElementById('transcript-'+mId).value.trim();
+  if(!transcript){toast('Nhập transcript trước');return;}
+  const key=getAiKey();
+  if(!key){toast('Chưa có API key — vào Settings nhập key');switchTab('settings');return;}
+  const btn=document.getElementById('mom-btn-'+mId);
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Đang tạo…';
+  try{
+    const res=await callAI(key,[
+      {role:'system',content:`Bạn là trợ lý chuyên tạo biên bản cuộc họp (MoM) cho ngân hàng Techcombank bộ phận SME.
+Từ transcript, tạo MoM theo format:
+- Dùng ký hiệu: G: (Guidance/Chỉ đạo), I: (Information/Thông tin), A: (Action/Việc cần làm), D: (Decision/Quyết định)
+- Mỗi action có: [A] Mô tả action | PIC: Tên | Due: Ngày
+- Viết bằng cả tiếng Việt và tiếng Anh nếu transcript có cả 2 ngôn ngữ
+- Format rõ ràng, dễ đọc`},
+      {role:'user',content:`Transcript cuộc họp "${m.title}" ngày ${m.date}:\n\n${transcript}`}
+    ]);
+    m.transcript=transcript;
+    m.mom=res;
+    // extract actions from MoM
+    m.actions=extractActionsFromMoM(res);
+    saveDB();renderMeetDetail();toast('Đã tạo MoM');
+  }catch(e){toast('Lỗi AI: '+e.message);}
+  finally{btn.disabled=false;btn.textContent='Tạo MoM bằng AI';}
+}
+
+function extractActionsFromMoM(mom){
+  const acts=[];
+  const lines=mom.split('\n');
+  lines.forEach(line=>{
+    const m=line.match(/\[A\]\s*(.+?)(?:\|\s*PIC:\s*([^|]+))?(?:\|\s*Due:\s*(.+))?$/i);
+    if(m)acts.push({action:m[1].trim(),pic:m[2]?.trim()||'TBD',due:m[3]?.trim()||'TBD',actionVi:null});
+  });
+  return acts;
+}
+
+function addMeetActionsToWorkplan(mId){
+  const m=DB.meetings.find(x=>x.id===mId);if(!m||!m.actions)return;
+  let n=0;
+  m.actions.forEach((a,i)=>{
+    if(document.getElementById(`ma-${mId}-${i}`)?.checked){
+      DB.tasks.push({id:'t'+DB.tCnt++,section:DB.sections[0].id,source:m.title,code:'—',
+        action:a.action,actionVi:a.actionVi,detail:null,pic:a.pic!=='TBD'?a.pic:null,
+        product:null,start:null,end:null,status:'Not started',notes:{}});n++;
+    }
+  });
+  saveDB();toast(`${n} action đã thêm vào workplan`);renderGantt();
+}
+
+function copyMoM(mId){
+  const m=DB.meetings.find(x=>x.id===mId);
+  if(!m?.mom)return;
+  navigator.clipboard?.writeText(m.mom).catch(()=>{});
+  toast('MoM đã copy');
+}
+function shareMeet(mId){
+  const m=DB.meetings.find(x=>x.id===mId);if(!m)return;
+  if(!m._shareToken)m._shareToken=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  saveDB();
+  const url=location.origin+location.pathname+'#share-meet='+m._shareToken;
+  navigator.clipboard?.writeText(url).catch(()=>{});
+  toast('Link share đã copy: '+url.slice(-20)+'…');
+}
+function deleteMeet(mId){
+  if(!confirm('Xóa cuộc họp này?'))return;
+  DB.meetings=DB.meetings.filter(m=>m.id!==mId);
+  if(_activeMId===mId){_activeMId=null;}
+  saveDB();renderMeetList();renderMeetDetail();
+}
+
+function newMeeting(){
+  document.getElementById('nm-date').value=fmtD(new Date());
+  document.getElementById('nm-title').value='';
+  openModal('modal-meeting');
+}
+function createMeeting(){
+  const title=document.getElementById('nm-title').value.trim();
+  if(!title){toast('Nhập tiêu đề');return;}
+  const m={id:'m'+DB.mCnt++,title,date:document.getElementById('nm-date').value,type:document.getElementById('nm-type').value,transcript:'',mom:'',actions:[],_shareToken:null};
+  DB.meetings.push(m);_activeMId=m.id;saveDB();closeModal('modal-meeting');renderMeetList();renderMeetDetail();
+}
+
+// ══════════════════════════════════════════════════════════
+// AI HELPER
+// ══════════════════════════════════════════════════════════
+async function callAI(key,messages){
+  const model=getAiModel();
+  const baseUrl=getAiBaseUrl();
+  const res=await fetch(baseUrl+'/chat/completions',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+    body:JSON.stringify({model,messages,temperature:0.3,max_tokens:2000})
+  });
+  if(!res.ok){const e=await res.json();throw new Error(e.error?.message||res.status);}
+  const d=await res.json();
+  return d.choices[0].message.content;
+}
+
+// ══════════════════════════════════════════════════════════
+// IMPORT — FILE PARSING
+// ══════════════════════════════════════════════════════════
+let _importSource=null,_importActs=[],_importUpdates=[];
+
+function handleDrop(e){e.preventDefault();document.getElementById('drop-zone').classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f)readFile(f);}
+function handleFileUp(e){const f=e.target.files[0];if(f)readFile(f);e.target.value='';}
+
+function readFile(f){
+  const ext=f.name.split('.').pop().toLowerCase();
+  document.getElementById('email-banner').style.display='none';
+  _importSource=null;
+  if(ext==='eml'){parseEmlFile(f);return;}
+  if(ext==='pdf'){parsePdfFile(f);return;}
+  if(ext==='docx'){parseDocxFile(f);return;}
+  const r=new FileReader();
+  r.onload=e=>{document.getElementById('import-ta').value=e.target.result;toast('File loaded');};
+  r.readAsText(f,'UTF-8');
+}
+
+function decodeRfc2047(str){
+  return str.replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi,(_,charset,enc,encoded)=>{
+    try{
+      if(enc.toUpperCase()==='B'){const bytes=atob(encoded);let s='';for(let i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes.charCodeAt(i));return decodeURIComponent(escape(s));}
+      return decodeURIComponent(escape(encoded.replace(/_/g,' ').replace(/=([A-Fa-f0-9]{2})/g,(_,h)=>String.fromCharCode(parseInt(h,16)))));
+    }catch(e){return str;}
+  });
+}
+function decodeQP(str){return str.replace(/=\r?\n/g,'').replace(/=([A-Fa-f0-9]{2})/g,(_,h)=>String.fromCharCode(parseInt(h,16)));}
+function stripHtml(html){
+  return html.replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'')
+    .replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n').replace(/<\/div>/gi,'\n')
+    .replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
+    .replace(/\n{3,}/g,'\n\n').trim();
+}
+
+function parseEmlFile(file){
+  const r=new FileReader();
+  r.onload=ev=>{
+    const raw=ev.target.result.replace(/\r\n/g,'\n');
+    const lines=raw.split('\n');
+    let subject='',from='',date='',contentType='',encoding='',boundary=null;
+    let inHeader=true,bodyLines=[];
+    for(const l of lines){
+      if(inHeader){if(l===''){inHeader=false;continue;}
+        const hm=l.match(/^([\w-]+):\s*(.*)/i);
+        if(hm){const k=hm[1].toLowerCase(),v=hm[2];
+          if(k==='subject')subject=decodeRfc2047(v);
+          else if(k==='from')from=decodeRfc2047(v);
+          else if(k==='date')date=v;
+          else if(k==='content-type'){contentType=v;const bm=v.match(/boundary="?([^"\s;]+)"?/i);if(bm)boundary='--'+bm[1];}
+          else if(k==='content-transfer-encoding')encoding=v.trim().toLowerCase();
+        }
+      }else bodyLines.push(l);
+    }
+    let text='';
+    if(boundary){
+      const parts=bodyLines.join('\n').split(boundary);
+      for(const part of parts){if(part.trim().startsWith('--'))continue;
+        const pLines=part.split('\n');let pEnc='',pCT='',pBodyStart=false,pBody=[];
+        for(const pl of pLines){
+          if(!pBodyStart){if(pl.trim()===''){pBodyStart=true;continue;}
+            const pm=pl.match(/^([\w-]+):\s*(.*)/i);
+            if(pm){if(pm[1].toLowerCase()==='content-type')pCT=pm[2];if(pm[1].toLowerCase()==='content-transfer-encoding')pEnc=pm[2].trim().toLowerCase();}
+          }else pBody.push(pl);
+        }
+        const pTxt=pBody.join('\n');
+        const dec=pEnc==='base64'?(()=>{try{return decodeURIComponent(escape(atob(pTxt.replace(/\s/g,''))));}catch(e){return pTxt;}})():pEnc==='quoted-printable'?decodeQP(pTxt):pTxt;
+        if(pCT.includes('text/plain')&&!text)text=dec;
+        else if(pCT.includes('text/html')&&!text)text=stripHtml(dec);
+      }
+    }else{
+      const raw2=bodyLines.join('\n');
+      text=encoding==='base64'?(()=>{try{return decodeURIComponent(escape(atob(raw2.replace(/\s/g,''))));}catch(e){return raw2;}})():encoding==='quoted-printable'?decodeQP(raw2):raw2;
+      if(contentType.includes('html'))text=stripHtml(text);
+    }
+    const cleanSubject=subject.replace(/^(Re:|Fwd?:|AW:|TR:)\s*/gi,'').trim();
+    _importSource=cleanSubject;
+    document.getElementById('imp-source').value=cleanSubject;
+    document.getElementById('import-ta').value=`Subject: ${subject}\nFrom: ${from}\nDate: ${date}\n\n${text}`;
+    const banner=document.getElementById('email-banner');
+    banner.textContent=`Da nhan dien email: "${cleanSubject}"`;
+    banner.style.display='block';
+    toast('Email: '+cleanSubject);
+  };
+  r.readAsText(file,'UTF-8');
+}
+
+async function parseDocxFile(file){
+  const btn=document.getElementById('file-btn');btn.textContent='Đang đọc…';
+  try{
+    if(!window.mammoth){
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+    }
+    const buf=await file.arrayBuffer();
+    const result=await mammoth.extractRawText({arrayBuffer:buf});
+    document.getElementById('import-ta').value=result.value;
+    toast('Đã đọc DOCX: '+file.name);
+  }catch(e){toast('Lỗi đọc DOCX: '+e.message);}
+  finally{btn.textContent='Upload file';}
+}
+
+async function parsePdfFile(file){
+  const btn=document.getElementById('file-btn');btn.textContent='Đang đọc PDF…';
+  try{
+    if(!window.pdfjsLib){
+      await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js';
+    }
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    let all='';
+    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();all+=tc.items.map(i=>i.str).join(' ')+'\n';}
+    document.getElementById('import-ta').value=all.trim();
+    toast(`PDF: ${pdf.numPages} trang`);
+  }catch(e){toast('Lỗi PDF: '+e.message);}
+  finally{btn.textContent='Upload file';}
+}
+
+// ══════════════════════════════════════════════════════════
+// IMPORT — AI EXTRACT
+// ══════════════════════════════════════════════════════════
+async function extractImport(){
+  const text=document.getElementById('import-ta').value.trim();
+  if(!text){toast('Paste hoặc upload nội dung trước');return;}
+  const source=document.getElementById('imp-source').value.trim();
+  const key=getAiKey();
+  _importActs=[];_importUpdates=[];
+  document.getElementById('update-section').style.display='none';
+
+  if(!key){
+    // fallback: regex extract
+    extractImportRegex(text,source);
+    return;
+  }
+
+  const btn=document.getElementById('extract-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Đang phân tích…';
+
+  const isReply=/^Subject:\s*(Re:|Fwd?:|AW:|TR:)/im.test(text)&&_importSource!==null;
+  const existingActions=DB.tasks.map(t=>`[${t.code}] ${t.action}`).join('\n');
+
+  try{
+    const prompt=isReply?
+      `Phân tích email reply này. Có 2 loại nội dung:
+1. CẬP NHẬT TIẾN ĐỘ: các dòng báo cáo tiến độ công việc đã làm
+2. ACTION MỚI: công việc cần làm mới
+
+Danh sách action đang có trong workplan:
+${existingActions}
+
+Trả về JSON:
+{
+  "mode": "thread",
+  "updates": [{"actionCode": "mã action khớp", "actionText": "tên action", "note": "nội dung cập nhật tiến độ"}],
+  "items": [{"actionEn": "action tiếng Anh", "actionVi": "action tiếng Việt", "pic": "tên PIC hoặc null", "due": "YYYY-MM-DD hoặc null", "product": "sản phẩm hoặc null"}]
+}`
+      :
+      `Trích xuất tất cả action items từ nội dung biên bản cuộc họp sau. Với mỗi action:
+- actionEn: tên action bằng tiếng Anh (rõ ràng, cụ thể)
+- actionVi: tên action bằng tiếng Việt
+- pic: tên người phụ trách (nếu có)
+- due: ngày deadline dạng YYYY-MM-DD (nếu có)
+- product: sản phẩm liên quan (nếu có)
+
+Trả về JSON: {"mode":"new","items":[...]}`;
+
+    const res=await callAI(key,[
+      {role:'system',content:'Bạn là trợ lý phân tích biên bản cuộc họp ngân hàng Techcombank SME. Chỉ trả về JSON hợp lệ, không có text khác.'},
+      {role:'user',content:prompt+'\n\nNội dung:\n'+text}
+    ]);
+
+    let data;
+    try{data=JSON.parse(res.replace(/```json\n?/g,'').replace(/```\n?/g,''));}
+    catch(e){toast('Lỗi parse JSON từ AI — dùng regex fallback');extractImportRegex(text,source);return;}
+
+    if(data.mode==='thread'&&data.updates?.length){
+      // match updates to existing tasks
+      _importUpdates=data.updates.map(u=>{
+        const task=DB.tasks.find(t=>t.code===u.actionCode||t.action.toLowerCase().includes((u.actionText||'').toLowerCase().slice(0,20)));
+        return task?{task,note:u.note,line:u.note}:null;
+      }).filter(Boolean);
+      if(_importUpdates.length){
+        document.getElementById('update-section').style.display='block';
+        document.getElementById('update-action-list').innerHTML=_importUpdates.map((u,i)=>`
+          <div class="action-item">
+            <input type="checkbox" id="upd-${i}" checked>
+            <div class="action-body">
+              <div class="ab-title" style="color:var(--purple)">[${u.task.code}] ${esc(u.task.action.slice(0,60))}</div>
+              <div class="ab-meta mt-1">${esc(u.note.slice(0,120))}</div>
+            </div>
+          </div>`).join('');
+      }
+    }
+    _importActs=(data.items||[]).map(x=>({
+      action:x.actionEn||x.actionVi||'',
+      actionVi:x.actionVi||null,
+      pic:x.pic||'TBD',
+      due:x.due||'TBD',
+      product:x.product||null,
+      source:source||_importSource||'Import'
+    }));
+    renderImportList();
+    toast(`AI: ${_importActs.length} actions, ${_importUpdates.length} updates`);
+  }catch(e){toast('Lỗi AI: '+e.message+' — dùng regex');extractImportRegex(text,source);}
+  finally{btn.disabled=false;btn.textContent='Trích xuất với AI';}
+}
+
+function extractImportRegex(text,source){
+  const lines=text.split('\n');
+  _importActs=[];
+  const pats=[/^A\d+[\.)]\s*\[A\]\s*(.+)/,/\[A\]\s+(.{10,})/,/^[-•*]\s+\[A\]\s*(.+)/,/action[:\s]+(.{10,})/i,/cần\s+(.{10,})/i,/^[-•*]\s+(.{20,})/];
+  lines.forEach(line=>{
+    for(const pat of pats){const m=line.match(pat);
+      if(m&&!_importActs.find(a=>a.action.includes(m[1].trim().slice(0,20)))){
+        const pic=line.match(/PIC[:\s]+([A-Za-zÀ-ỹ\s\/]+?)[\s|,]/);
+        const due=line.match(/(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/);
+        _importActs.push({action:m[1].trim().slice(0,150),actionVi:null,pic:pic?pic[1].trim():'TBD',due:due?due[1]:'TBD',source:source||'Import'});
+        break;
+      }
+    }
+  });
+  if(!_importActs.length){toast('Không tìm thấy action. Thêm [A] trước action lines.');return;}
+  renderImportList();
+  toast(`Regex: ${_importActs.length} actions`);
+}
+
+function renderImportList(){
+  document.getElementById('import-action-list').innerHTML=_importActs.map((a,i)=>`
+    <div class="action-item">
+      <input type="checkbox" id="imp-${i}" checked>
+      <div class="action-body" style="flex:1">
+        <div class="ab-title">${esc(a.action)}</div>
+        ${a.actionVi?`<div style="font-size:11.5px;color:var(--fg-3)">${esc(a.actionVi)}</div>`:''}
+        <div class="ab-meta">PIC: ${a.pic} · Due: ${a.due}${a.source?' · '+a.source:''}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('import-results').style.display='block';
+}
+
+function confirmUpdates(){
+  const curWk=currentWeekKey();
+  const wi=_weeks.findIndex(w=>w.key===curWk);
+  const wIdx=wi>=0?wi:Math.max(0,_weeks.length-1);
+  let n=0;
+  _importUpdates.forEach((u,i)=>{
+    if(!document.getElementById('upd-'+i)?.checked)return;
+    const t=DB.tasks.find(x=>x.id===u.task.id);
+    if(t){if(!t.notes)t.notes={};t.notes[wIdx]={text:u.note.slice(0,120),color:'black',bold:false};n++;}
+  });
+  if(n){saveDB();renderGantt();toast(n+' week note đã lưu');}
+  document.getElementById('update-section').style.display='none';
+  _importUpdates=[];
+}
+
+function confirmImport(){
+  confirmUpdates();
+  let n=0;
+  _importActs.forEach((a,i)=>{if(document.getElementById('imp-'+i)?.checked){
+    DB.tasks.push({id:'t'+DB.tCnt++,section:DB.sections[0].id,source:a.source||'Import',code:'—',
+      action:a.action,actionVi:a.actionVi||null,detail:null,
+      pic:a.pic!=='TBD'?a.pic:null,product:a.product||null,start:null,end:null,status:'Not started',notes:{}});n++;
+  }});
+  saveDB();
+  document.getElementById('import-results').style.display='none';
+  document.getElementById('import-ta').value='';
+  document.getElementById('email-banner').style.display='none';
+  document.getElementById('imp-source').value='';
+  _importSource=null;_importActs=[];
+  if(n){renderGantt();toast(n+' action đã thêm vào workplan');}
+}
+
+// ══════════════════════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════════════════════
+function initSettings(){
+  const k=getAiKey();
+  const prov=getAiProvider();
+  if(k)document.getElementById('ai-key').value=k;
+  document.getElementById('ai-key-status').textContent=k?'Key đã được lưu':'';
+  // set provider radio
+  const radios=document.querySelectorAll('input[name="ai-provider"]');
+  radios.forEach(r=>{r.checked=(r.value===prov);});
+  onProviderChange();
+  document.getElementById('ai-model').value=getAiModel();
+  document.getElementById('ai-model').onchange=()=>localStorage.setItem('smewp_ai_model',document.getElementById('ai-model').value);
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='smewp-backup.json';a.click();
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{DB=JSON.parse(ev.target.result);saveDB();renderGantt();renderMeetList();toast('Import thành công');}catch(e){toast('Lỗi import JSON');}};
+  r.readAsText(f);
+}
+function clearData(){if(confirm('Xóa toàn bộ dữ liệu?')){DB=defaultDB();saveDB();renderGantt();renderMeetList();toast('Đã xóa');}}
+
+// ══════════════════════════════════════════════════════════
+// SHARE READ-ONLY VIEW
+// ══════════════════════════════════════════════════════════
+function checkShareView(){
+  const hash=location.hash;
+  if(!hash.startsWith('#share='))return;
+  const token=hash.slice(7);
+  if(DB._shareToken===token){renderShareView();}
+}
+function renderShareView(){
+  document.body.innerHTML=`
+    <div style="max-width:900px;margin:0 auto;padding:20px">
+      <div class="share-header mb-3">
+        <div class="share-logo">SME Workplan</div>
+        <p class="text-sm text-muted mt-1">Read-only view — Techcombank SME Division</p>
+      </div>
+      <div id="share-gantt"></div>
+    </div>`;
+  // render simplified table
+  computeWeeks();
+  const curWk=currentWeekKey();
+  let html='<table style="border-collapse:collapse;width:100%">';
+  html+='<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:2px solid #e5e7eb">Action</th><th style="padding:6px 8px;border-bottom:2px solid #e5e7eb">PIC</th><th style="padding:6px 8px;border-bottom:2px solid #e5e7eb">Status</th></tr></thead><tbody>';
+  DB.tasks.forEach(t=>{
+    html+=`<tr style="border-bottom:1px solid #f3f4f6">
+      <td style="padding:7px 8px"><div style="font-size:13px;font-weight:500">${esc(t.action)}</div>${t.actionVi?`<div style="font-size:11.5px;color:#6b7280">${esc(t.actionVi)}</div>`:''}<div style="font-size:11px;color:#9ca3af">${esc(t.source||'')} · ${esc(t.code||'')}</div></td>
+      <td style="padding:7px 8px;font-size:12px">${esc(t.pic||'')}</td>
+      <td style="padding:7px 8px">${statusBadge(t.status)}</td>
+    </tr>`;
+  });
+  html+='</tbody></table>';
+  document.getElementById('share-gantt').innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+checkShareView();
+if(!document.getElementById('share-gantt')){
+  computeWeeks();
+  renderGantt();
+  renderMeetList();
+  document.querySelectorAll('.modal-bd').forEach(bd=>bd.addEventListener('click',e=>{if(e.target===bd)bd.classList.remove('open');}));
+  // Add section button
+  document.querySelector('.nav-actions').insertAdjacentHTML('afterbegin','<button class="btn btn-secondary btn-sm" onclick="addSection()" style="margin-right:4px">+ Section</button>');
+}
+</script>
+</body>
 </html>
