@@ -776,7 +776,7 @@ function renderGantt(){
         const note=t.notes&&t.notes[wi];
         const bar=inRange?barCls(t.status):'';
         html+=`<td class="gc col-week note-cell ${bar} ${isCur?'week-current':''} ${note?.color==='red'?'red':''} ${note?.bold?'bold':''}"
-          onclick="openNote('${t.id}',${wi},event)">${note?esc(note.text||note):'${inRange?'·':''}'}</td>`;
+          onclick="openNote('${t.id}',${wi},event)">${note?esc(note.text||note):(inRange?'&middot;':"")}</td>`;
       });
       html+='</tr>';
     });
