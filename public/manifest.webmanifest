@@ -1,0 +1,15 @@
+{
+  "name": "SME Workplan",
+  "short_name": "SME Workplan",
+  "description": "Ghi âm cuộc họp, tạo MoM tự động và quản lý action trên Gantt chart tuần.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f5",
+  "theme_color": "#c00000",
+  "lang": "vi",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,749 @@
+[
+ {
+  "source": "PS SME_24 Sep",
+  "code": "A1",
+  "action": "[NTB] Deepdive BO & HH-to-SME campaign",
+  "detail": "• Separate Lending/ Non-lending campaigns\n• Identify why BOs and HH customers, despite having a dedicated PRM/ RM, do not open their business account with TCB (physical-channel CR is currently lower than digital)",
+  "link": null,
+  "startDate": "2026-09-24",
+  "endDate": "2026-10-01",
+  "pic": "MOA (C Vân Anh)",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "PS SME_24 Sep",
+  "code": "A2",
+  "action": "[Credit card] Pilot pre-approved credit cards for customers having BO PnP",
+  "detail": "• Prioritize businesses operating for >2 years, with an exception for public contractors that have demonstrated stable transactions.\n• With eligible group, define customers accept cross-default to acquire massively.",
+  "link": null,
+  "startDate": "2026-09-24",
+  "endDate": "2026-10-01",
+  "pic": "Lending Solution (C Hường)",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-09-28": "Updated: To be designed under Lending 2.0"
+  }
+ },
+ {
+  "source": "PS SME_24 Sep",
+  "code": "A3",
+  "action": "[Lending] Identify the gaps versus Misa journey",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-09-24",
+  "endDate": "2026-10-01",
+  "pic": "Lending Solution (C Hường)",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-09-28": "Reviewed (Solution), not updated yet",
+   "2026-10-12": "No solution team on PS",
+   "2026-10-19": "[Update in PS] C Pinkie:  We will no longer invest resources in MISA, except to use its data for early warning (EW) and as a new-to-bank (NTB) acquisition channel. Lending 2.0 will replace MISA and is scheduled to go live on the system in Q1 2026, streamlining the RM journey and reducing data-entry effort. => Closed"
+  }
+ },
+ {
+  "source": "PS SME_24 Sep",
+  "code": "A4",
+  "action": "[Lending] Execution",
+  "detail": "• Identify BBCs that have forecast inaccurately over the past three months.\n• For each issue raised, specify the affected customer, exact bottleneck and required resolution.\n• Continue increase customer meetings. Test whether direct customer meetings improve conversion.",
+  "link": null,
+  "startDate": "2026-09-24",
+  "endDate": "2026-10-01",
+  "pic": "MOA (A Cường)",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Remind MOA to follow guidance and update in PS"
+  }
+ },
+ {
+  "source": "PS SME_01 Oct",
+  "code": "A1",
+  "action": "[FX] Sharpen Q4 FX pricing strategy",
+  "detail": "Review the FX portfolio to identify areas where pricing can be increased, with focus on OTT, and FX Spread to build up NFI.\n=> Schedule a session to go thru current pricing optimization with Segment team",
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-08",
+  "pic": "FX Solution, CVM",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Next actions aggred: LocalCEO BBC authorization & Partner value proposition"
+  }
+ },
+ {
+  "source": "PS SME_01 Oct",
+  "code": "A2",
+  "action": "[Lending] Oct planning",
+  "detail": "• Need to ensure sufficient quality leads.\n=> Need to schedule a session with Segment team\n• Accelerate activation (Overall UR below target (50%) and MoB 3–4 slow down in Q3 compared with H1), report action to be taken in next week session",
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-08",
+  "pic": "MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Updated"
+  }
+ },
+ {
+  "source": "PS SME_01 Oct",
+  "code": "A3",
+  "action": "[NTB] Improve BO-Biz conversion",
+  "detail": "BO-Biz lead meeting target (1000/m) but CR declined due to lower-quality referral leads.\n=> Collaborate with MOA 4 to enhance PnP BO leads and review first-step CRM funnel drop-off.",
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-08",
+  "pic": "MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Updated"
+  }
+ },
+ {
+  "source": "PS SME_01 Oct & PS SME_08 Oct * PS SME_15 Oct (cont.)",
+  "code": "A4",
+  "action": "[Lending] Review site-visit policy",
+  "detail": "• For small ticket size (specific threshold to be defined): an office visit may be waived if the residence is verified as the BO’s actual home, if the BO residence cannot be verified, an office visit is required.\n• RM and managers may visit separately.\n• Entering the house is not mandatory.",
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-22",
+  "pic": "Lending Solution, MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Pending",
+  "weeklyNotes": {
+   "2026-10-05": "Follow up meeting [done], no decision, Lending Solution continue to review criteria (which group of customers dont need site-visit..) and complete guidance for this policy",
+   "2026-10-12": "PS SME 15.10: [A3} Define the small-ticket visit threshold",
+   "2026-10-19": "[Review in PS] C Pinkie:  Site visit guidelines will be tailored to each customer persona and their specific characteristics in Lending 2.0 MVP2. They will be issued within the next 1–2 weeks.\nA Cuong: Took feedback from other teams, now revising towards a Hieu's guidance",
+   "2026-10-26": "Waiting for comments and approval on T-doc from Fraud team"
+  }
+ },
+ {
+  "source": "PS SME_08 Oct",
+  "code": "A1",
+  "action": "[POS] Define actions to enhance %active POS",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-10-08",
+  "endDate": "2026-10-15",
+  "pic": "Payment & Casa (A Hiếu Đặng)",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-12": "Reviewed with B2C, will review Casa target"
+  }
+ },
+ {
+  "source": "PS SME_08 Oct",
+  "code": "A2",
+  "action": "[Casa] Analyze the correlation between Payment/Collection products (card, payroll..) and CASA growth by customer persona.",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-10-08",
+  "endDate": "2026-10-15",
+  "pic": "C Ngọc Anh",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-12": "Analysis done (DA), no clear correlation",
+   "2026-10-19": "Hien to test simple regression"
+  }
+ },
+ {
+  "source": "PS SME_15 Oct",
+  "code": "A2.1",
+  "action": "Accelerate relationship-building training",
+  "detail": "Discuss in 30 October workshop, target to start early (Nov-Sec)",
+  "link": null,
+  "startDate": "2026-10-15",
+  "endDate": "2026-10-22",
+  "pic": "C Vân Anh",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-19": "Closed, as guidance for AP2027 timeline"
+  }
+ },
+ {
+  "source": "PS SME_15 Oct",
+  "code": "A2.2",
+  "action": "Collateral & pricing\nGroup 1: With customers hesitant with current blend CCR => separate unsecured/ secured propositions and conditions",
+  "detail": "Quick-win direction: Separate customer-facing secured/unsecured limits, conditions and pricing; CCR is not considered a credit-approval condition. Internal CCR booking remains unchanged.\n\nNext action for:\nNew booking: Separate conditions in product/risk policy.\nExisting book: MOA and BD to propose a list of cases for submission to a dedicated credit council for approval.",
+  "link": null,
+  "startDate": "2026-10-15",
+  "endDate": "2026-10-22",
+  "pic": "MOA, BD",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "In progress",
+  "weeklyNotes": {
+   "2026-10-19": "MOA sent to frontline to collect [In progess]"
+  }
+ },
+ {
+  "source": "PS SME_15 Oct",
+  "code": "A2.3",
+  "action": "Group 2: With customers have not added collateral as committed, leading BBCs to manage them out.",
+  "detail": "• If not an approval condition: Communicate continued unsecured lending for suitable customers.\n• If included as an approval condition: Consider (i) reassessment for amended approval, or (ii) submitting a BO cross-default undertaking in place of collateral.",
+  "link": null,
+  "startDate": "2026-10-15",
+  "endDate": "2026-10-22",
+  "pic": "MOA, BD",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Pending",
+  "weeklyNotes": {
+   "2026-10-19": "MOA sent to frontline to collect [In progess]"
+  }
+ },
+ {
+  "source": "PS SME_15 Oct",
+  "code": "A3",
+  "action": "Portfolio risk and early warning",
+  "detail": "A3.1. Identify typical delinquency profiles.\nA3.2. Review BBC capability to early define risks in debt management\nA3.3. Review implenentation when receiving early warning (90% contacted in first month?)",
+  "link": null,
+  "startDate": "2026-10-15",
+  "endDate": "2026-10-22",
+  "pic": "C Trang, Mai",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "In progress",
+  "weeklyNotes": {
+   "2026-10-19": "In progress (A Đôn requested data)",
+   "2026-10-26": "Ver 1 done",
+   "2026-11-02": "Review the results of v2"
+  }
+ },
+ {
+  "source": "PS SME_22 Oct",
+  "code": "A1",
+  "action": "Members to work with BBC HCM",
+  "detail": "Certain region has lower NTC productivity to average\nAssign members to work alongside BBC HCM for at least 3 days",
+  "link": null,
+  "startDate": "2026-10-22",
+  "endDate": "2026-10-27",
+  "pic": "C Vân Anh",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-26": "PIC Mr Long BD => Continue to monitor"
+  }
+ },
+ {
+  "source": "PS SME_22 Oct",
+  "code": "A2",
+  "action": "[From I2] Communicate with Bus to resubmit cases",
+  "detail": "[From I2] For cases impacted by system issues, MOA to communicate with business units to recreate the applications\nIn the meantime, email confirmation may be used with customers, provided that system records are completed prior to disbursement.",
+  "link": null,
+  "startDate": "2026-10-22",
+  "endDate": "2026-10-27",
+  "pic": "C Vân Anh MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-26": "SLA < 24h"
+  }
+ },
+ {
+  "source": "PS SME_22 Oct",
+  "code": "A3",
+  "action": "[From I2] Review competitor pricing and customer attrition risk",
+  "detail": "[From I2] Review competitor pricing and customer attrition risk\n(i) Assess whether rates offered by MB, BIDV and VCB are case-by-case exceptions or broadly applied policies, including approval authority and applicable conditions.\n(ii) For large-limit customers, review collateral structure and limit utilization to identify signs of loan migration to other banks.",
+  "link": null,
+  "startDate": "2026-10-22",
+  "endDate": "2026-10-27",
+  "pic": "A Cường MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-26": "Reviewed in PS"
+  }
+ },
+ {
+  "source": "PS SME_22 Oct",
+  "code": "A4",
+  "action": "[BO-SME] Finalize CCB Card Policy for PnP Customers",
+  "detail": "(i) Eligible customers: cross-default is not mandatory (specific eligible criteria to be defined by Solution & Risk)\n(ii) Customers assessed under AUM/TRV criteria: cross-default is mandatory with differentiated treatment by customer group.",
+  "link": null,
+  "startDate": "2026-10-22",
+  "endDate": "2026-10-27",
+  "pic": "C Hường",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-26": "Team is currently proposing the approach to Mr. Hieu and Mr. Nguyen Dung. This test cell will be included in the overall SME2.0 MVP2 deck, as it leverages the cross-default mechanism and follows BU empowerment model.",
+   "2026-11-02": "Target: release CCB for BO PnP",
+   "2026-11-30": "Review CCB performance (online & offline channels)"
+  }
+ },
+ {
+  "source": "PS SME_22 Oct",
+  "code": "A5",
+  "action": "[BO-SME] Consolidate PnP customer list and map appropriate solutions",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-10-22",
+  "endDate": "2026-10-27",
+  "pic": "C Vân Anh MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-26": "Done"
+  }
+ },
+ {
+  "source": "PS SME_22 Oct",
+  "code": "A6",
+  "action": "[AP2027] Finalize the NTB plan",
+  "detail": "[AP2027] Finalize the NTB plan based on:\nCustomer Source => Target => Key Actions\n1. Review NTB sources (RM HH, Non-RM HH…) and explore new leads via business incorporation partners/DPI\n \n2. Set targets and actions:\nSize each source; define channels, offerings, PICs and timelines.\n \n3. Review engagement journey: Review the journey from lead receipt → outreach → account opening → activation and ongoing usage; clarify ownership and address post-account-opening bottlenecks.",
+  "link": null,
+  "startDate": "2026-10-22",
+  "endDate": "2026-10-27",
+  "pic": "C Ngọc MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-26": "Reviewed in PS"
+  }
+ },
+ {
+  "source": "PSCEO_01Oct",
+  "code": "A1",
+  "action": "Customer research results",
+  "detail": "(i) CVP and customer needs for each sub-segment;\n(ii) Product competitiveness, focusing on FX features and Lending needs.",
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-06",
+  "pic": "Segment",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Expected to ready by end of Tue (6/10)"
+  }
+ },
+ {
+  "source": "PSCEO_01Oct",
+  "code": "A2",
+  "action": "Financial assessment",
+  "detail": "(i) Quantify how wallet-share and customer acquisition improvements from IMEX Non-lending translate into FX income, TOI, and Lending balance.\n(ii) After that, apply the same framework to Credit-IMEX and compare IMEX with mSME, Bidding and other segments/personas so HoD can clearly assess the relative impact and prioritization within the overall portfolio.",
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-08",
+  "pic": "BF",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Henry brief to FIN, review in Tue meeting"
+  }
+ },
+ {
+  "source": "PSCEO_01Oct",
+  "code": "A3",
+  "action": "Risk-scenario clarification",
+  "detail": "Define the base case and each scenario clearly. Show which policy, risk, scoring and journey changes are included in each scenario to justify the financial impacts.",
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-08",
+  "pic": "Risk",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Henry brief to Risk, review in Tue (Hien set up new)"
+  }
+ },
+ {
+  "source": "PSCEO_24Sep",
+  "code": "A2",
+  "action": "Cost allocation",
+  "detail": "PS with cost team in Round 2 (Note: Esp. BCDE cost for Infra)",
+  "link": "Cost",
+  "startDate": "2026-10-01",
+  "endDate": "2026-10-22",
+  "pic": "Cost team (C Lệ)",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Review proposed plan [Done] Some cost line need to review => Next week to follow up",
+   "2026-10-19": "Done"
+  }
+ },
+ {
+  "source": "PSCEO_09Oct",
+  "code": "A1",
+  "action": "RM resource plan for AP2027",
+  "detail": "Review RM headcount requirements and allocation approach.",
+  "link": null,
+  "startDate": "2026-10-08",
+  "endDate": "2026-10-15",
+  "pic": "C Vân Anh MOA",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-12": "Reviewed SnS R1 (internally)",
+   "2026-10-19": "Finalize resource plan"
+  }
+ },
+ {
+  "source": "PSCEO_09Oct",
+  "code": "A2",
+  "action": "Assess profitability and investment needed for Bidding LSME & ESME credit",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-10-08",
+  "endDate": "2026-10-15",
+  "pic": "BF",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-12": "Analysis done by BF",
+   "2026-10-19": "BF done, put in Appendix"
+  }
+ },
+ {
+  "source": "BusinessModel_09Oct",
+  "code": "A1",
+  "action": "Business Model",
+  "detail": "Consolidate and circulate to representatives of relevant teams for input and alignment.",
+  "link": null,
+  "startDate": "2026-10-08",
+  "endDate": "2026-10-15",
+  "pic": "Hiền",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Closed",
+  "weeklyNotes": {
+   "2026-10-12": "Done, send to other teams",
+   "2026-10-19": "Finalized with input from other teams & SnS model"
+  }
+ },
+ {
+  "source": "BusinessModel_09Oct",
+  "code": "A2",
+  "action": "AP target 1 page",
+  "detail": "+ Growth by product: Detail each product’s contribution using a bottom-up approach.\n+ Growth by persona/segment: Show growth rates for each segment (MSME, ESME, B2C, etc.)",
+  "link": "AP2026 Target by persona",
+  "startDate": "2026-10-08",
+  "endDate": "2026-10-15",
+  "pic": "Hiền",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Closed",
+  "weeklyNotes": {
+   "2026-10-12": "Persona done",
+   "2026-10-19": "Add: Bidding logic; newborn target; review Lending target by persona; review Casa target"
+  }
+ },
+ {
+  "source": "BusinessModel_09Oct",
+  "code": "A3",
+  "action": "SnS",
+  "detail": "+ Organize an alignment session with BD, CSA, Solutions and Ris leaders\n+ Following alignment, refine and finalize the proposal, then send to CRBGO, CPBO before communicating it to other units.",
+  "link": null,
+  "startDate": "2026-10-08",
+  "endDate": "2026-10-15",
+  "pic": "C Vân Anh",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Closed",
+  "weeklyNotes": {
+   "2026-10-12": "Reviewed Round 1 internally: done",
+   "2026-10-19": "Finalized"
+  }
+ },
+ {
+  "source": "Email",
+  "code": "",
+  "action": "Newborn acquisition in HCMC",
+  "detail": "Thúc đẩy tiếp cận doanh nghiệp SME đăng ký mới - Sở tài chính HCM",
+  "link": null,
+  "startDate": "2026-10-17",
+  "endDate": "--",
+  "pic": "C Vân Anh",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Closed",
+  "weeklyNotes": {
+   "2026-10-19": "Update in PS or internally"
+  }
+ },
+ {
+  "source": "BusinessModel_09Oct",
+  "code": "",
+  "action": "SME Townhall",
+  "detail": "Expected mid-Nov",
+  "link": null,
+  "startDate": null,
+  "endDate": null,
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "PNS Planning",
+  "code": "",
+  "action": "PNS Plan for NTB",
+  "detail": null,
+  "link": null,
+  "startDate": null,
+  "endDate": null,
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Closed",
+  "weeklyNotes": {
+   "2026-10-26": "Done"
+  }
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "HR",
+  "detail": "Headcount; People agenda (attrition..); CSA",
+  "link": null,
+  "startDate": null,
+  "endDate": null,
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "In progress",
+  "weeklyNotes": {
+   "2026-10-26": "Done v1"
+  }
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "Mismatch in Revenue Pool data",
+  "detail": "Compare RP pool",
+  "link": null,
+  "startDate": null,
+  "endDate": null,
+  "pic": "Hiền",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-26": "Done"
+  }
+ },
+ {
+  "source": "Henry",
+  "code": "",
+  "action": "Customer visit plan",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-10-01",
+  "endDate": "2026-12-31",
+  "pic": "Hiền & Henry",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "In progress",
+  "weeklyNotes": {
+   "2026-09-28": "Bac Giang (canceled)",
+   "2026-10-12": "Bac Giang BBC"
+  }
+ },
+ {
+  "source": "Henry",
+  "code": "",
+  "action": "Revise MFT document",
+  "detail": "Revise team document, rating… (If SME MFT)",
+  "link": null,
+  "startDate": null,
+  "endDate": null,
+  "pic": "Hiền",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "In progress",
+  "weeklyNotes": {
+   "2026-11-02": "Operating model ver 1 done"
+  }
+ },
+ {
+  "source": "Ad-hoc",
+  "code": "",
+  "action": "Budget proposal (H2/2026)",
+  "detail": "Meeting with CEO assitant for final approval",
+  "link": null,
+  "startDate": "2026-10-05",
+  "endDate": "2026-10-07",
+  "pic": "CVM",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Done",
+  "weeklyNotes": {
+   "2026-10-05": "Approved"
+  }
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "Exclusion list",
+  "detail": "Link exclusion list",
+  "link": null,
+  "startDate": null,
+  "endDate": "2026-11-19",
+  "pic": "Hiền",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "S&P Kick-off call",
+  "detail": "Reference: Green bond",
+  "link": null,
+  "startDate": null,
+  "endDate": "2026-11-16",
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "TCB answers",
+  "detail": null,
+  "link": null,
+  "startDate": null,
+  "endDate": "2026-11-20",
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "S&P follow up (optional)",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-11-23",
+  "endDate": "2026-11-24",
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "S&P formal review",
+  "detail": "With a mix of EMEA- and APAC-based analysts",
+  "link": null,
+  "startDate": null,
+  "endDate": null,
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "S&P finalized report",
+  "detail": null,
+  "link": null,
+  "startDate": "2026-11-27",
+  "endDate": "2026-11-30",
+  "pic": null,
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ },
+ {
+  "source": "",
+  "code": "",
+  "action": "Framework translated to Vietnamese",
+  "detail": null,
+  "link": null,
+  "startDate": null,
+  "endDate": "2026-11-30",
+  "pic": "Hiền",
+  "product": null,
+  "goal": null,
+  "persona": null,
+  "status": "Not started",
+  "weeklyNotes": {}
+ }
+]
