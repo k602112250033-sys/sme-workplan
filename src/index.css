@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 23% 97%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 0 100% 38%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 40 6% 93%;
+    --secondary-foreground: 0 0% 16%;
+    --muted: 40 6% 93%;
+    --muted-foreground: 30 4% 42%;
+    --accent: 40 6% 93%;
+    --accent-foreground: 0 0% 16%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 7% 89%;
+    --input: 40 7% 85%;
+    --ring: 0 100% 38%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 16%;
+    --sidebar-primary: 0 100% 38%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 40 6% 93%;
+    --sidebar-accent-foreground: 0 0% 16%;
+    --sidebar-border: 40 7% 89%;
+    --sidebar-ring: 0 100% 38%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-feature-settings: "tnum" 1;
+  }
+  .font-mono,
+  code,
+  kbd {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+}
+
+@layer utilities {
+  .micro-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+}
+
+/* MoM markdown rendering */
+.mom-body h1 {
+  @apply text-xl font-bold mt-1 mb-3;
+}
+.mom-body h2 {
+  @apply text-base font-semibold mt-5 mb-2 text-primary;
+}
+.mom-body h3 {
+  @apply text-sm font-semibold mt-4 mb-1.5;
+}
+.mom-body p {
+  @apply text-sm leading-relaxed my-2;
+}
+.mom-body ul {
+  @apply list-disc pl-5 my-2 space-y-1 text-sm leading-relaxed;
+}
+.mom-body ol {
+  @apply list-decimal pl-5 my-2 space-y-1 text-sm leading-relaxed;
+}
+.mom-body table {
+  @apply w-full text-xs border-collapse my-3;
+}
+.mom-body th {
+  @apply border border-border bg-secondary px-2 py-1.5 text-left font-semibold;
+}
+.mom-body td {
+  @apply border border-border px-2 py-1.5 align-top;
+}
+.mom-body strong {
+  @apply font-semibold;
+}
+.mom-body blockquote {
+  @apply border-l-2 border-primary pl-3 my-2 text-muted-foreground;
+}
